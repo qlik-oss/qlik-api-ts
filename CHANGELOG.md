@@ -1,5 +1,19 @@
 # @qlik/api
 
+## 2.29.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
+- qix: createTemporaryBookmark() and storeTempSelectionState() resolve to the id they create, and Doc.getLayout() is typed with the permissions it carries and the privileges they are derived from
+
+- Update from the latest API specs
+
+### Patch Changes
+
+- Update dependencies
+
 ## 2.28.0
 
 ### Minor Changes

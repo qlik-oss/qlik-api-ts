@@ -176,7 +176,7 @@ export type FilterDatasetsTrustScoreHttpResponse = {
 export type FilterDatasetsTrustScoreHttpError = {
   data: ErrorResponse;
   headers: Headers;
-  status: 400 | 401 | 403 | 500 | 503;
+  status: 400 | 401 | 403 | 429 | 500 | 503;
 };
 
 /**

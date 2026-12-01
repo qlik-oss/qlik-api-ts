@@ -8,7 +8,7 @@
  */
 
 // Version of the schema used to generate the enigma.go QIX API
-export const QIX_SCHEMA_VERSION = "12.3021.0";
+export const QIX_SCHEMA_VERSION = "12.3026.0";
 
 export type AlfaNumString = {
   /**
@@ -10001,7 +10001,7 @@ export type NativeDocFunctions<
    *
    * Stability: *locked*
    */
-  createTemporaryBookmark: (options: NxTempBookmarkOptions, objectIdsToPatch?: string[]) => Promise<unknown>;
+  createTemporaryBookmark: (options: NxTempBookmarkOptions, objectIdsToPatch?: string[]) => Promise<string>;
 
   /**
    * Creates a variable.
@@ -11678,7 +11678,7 @@ export type NativeDocFunctions<
    *
    * Stability: *locked*
    */
-  storeTempSelectionState: (tTLOfTempState?: number) => Promise<unknown>;
+  storeTempSelectionState: (tTLOfTempState?: number) => Promise<string>;
 
   /**
    * Transform current app into an instance of the targeted mode

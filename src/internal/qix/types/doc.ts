@@ -1,4 +1,4 @@
-import type { NativeDocFunctions, NxAppLayout, NxAppProperties, NxFieldDescription } from "./engine-schema";
+import type { NativeDocFunctions, NxAppLayout, NxAppProperties, NxFieldDescription, NxMeta } from "./engine-schema";
 import type {
   AnyGenericObjectProperties,
   CurrentSelections,
@@ -51,8 +51,44 @@ export type StandardFunctions = {
   getProperties(): Promise<NxAppProperties>;
   /** Alias for setAppProperties */
   setProperties(props: NxAppProperties): Promise<void>;
-  /** Alias for getAppLayout */
-  getLayout(): Promise<NxAppLayout>;
+  /** Alias for getAppLayout, with the `permissions` of the user on the app */
+  getLayout(): Promise<AppLayout>;
+};
+
+/**
+ * What the user may do with an app, read from the privileges of the app layout.
+ * An app without privileges grants every permission, and an app opened read-only (`qReadOnly`) grants none.
+ * A `create…` permission is set for each resource the user may create in the app, and is absent otherwise.
+ */
+export type AppPermissions = {
+  update: boolean;
+  publish: boolean;
+  export: boolean;
+  exportData: boolean;
+  changeOwner: boolean;
+  remove: boolean;
+  createSheet?: boolean;
+  createBookmark?: boolean;
+  createStory?: boolean;
+  createSearchhistory?: boolean;
+  createDimension?: boolean;
+  createMeasure?: boolean;
+  createMasterobject?: boolean;
+  createSnapshot?: boolean;
+};
+
+/**
+ * The layout that `Doc.getLayout()` resolves to: the app layout with its `privileges` and `create` dynamic properties,
+ * and the `permissions` derived from them.
+ */
+export type AppLayout = Omit<NxAppLayout, "qMeta"> & {
+  qMeta?: NxMeta & { privileges?: string[] };
+  /** The privileges of the user on the app, such as `"update"`, `"publish"` and `"delete"`. */
+  privileges?: string[];
+  /** The resources that the user may create in the app. */
+  create?: Array<{ resource: string; canCreate: boolean }>;
+  /** Derived from `privileges` (or `qMeta.privileges`), `create` and `qReadOnly`. */
+  permissions: AppPermissions;
 };
 
 export type ModalFunctions = {

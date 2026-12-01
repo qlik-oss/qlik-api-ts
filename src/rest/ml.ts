@@ -456,6 +456,42 @@ export type ColumnTransform = {
 };
 
 /**
+ * Dataset-bound target variant of the validated use case.
+ * @example
+ * {
+ *   dataSourceId: "665f1e5f0f26b7b48a0c8d40",
+ *   entryType: "STATED_GOAL",
+ *   predictionGoal: "Predict which customers will place no order in the next 30 days.",
+ *   questionPath: [
+ *     {
+ *       answer: "churned",
+ *       questionId: "target-variable"
+ *     },
+ *     {
+ *       answer: "The customer places no order in the next 30 days",
+ *       questionId: "target-definition"
+ *     },
+ *     {
+ *       answer: "next 30 days",
+ *       questionId: "horizon"
+ *     },
+ *     {
+ *       answer: "Retention team intervention planning.",
+ *       questionId: "intended-action"
+ *     }
+ *   ],
+ *   schemaVersion: 1,
+ *   targetType: "COLUMN",
+ *   validatedAt: "2026-09-04T12:34:56Z",
+ *   validationOutcome: "VALIDATED"
+ * }
+ */
+export type ColumnUseCase = ExperimentUseCaseBase & {
+  targetType?: "COLUMN";
+  validationOutcome?: "VALIDATED" | "WARNING";
+};
+
+/**
  * The ID of a correlated resource of corrType
  */
 export type CorrId = string;
@@ -465,6 +501,19 @@ export type CorrId = string;
  * experiment_version)
  */
 export type CorrType = "batch-prediction" | "experiment-version";
+
+export type CostValueProfile = {
+  /** Whether Sonar applied the balanced default profile. */
+  defaultApplied?: boolean;
+  /** User-provided cost or relative weight for false negative outcomes. */
+  falseNegativeCost?: string;
+  /** User-provided cost or relative weight for false positive outcomes. */
+  falsePositiveCost?: string;
+  /** Precision level of the captured cost and value preferences. */
+  tier?: "QUANTIFIED" | "RELATIVE" | "DIRECTIONAL" | "BALANCED_DEFAULT";
+  /** Whether the validation assumed true negatives have no action cost. */
+  trueNegativeZeroCostAssumption?: boolean;
+};
 
 /**
  * Timestamp when this was created
@@ -782,6 +831,8 @@ export type Experiment = {
   tenantId: TenantId;
   /** Timestamp when this was updated */
   updatedAt: UpdatedAt;
+  /** Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target. */
+  useCase?: ExperimentUseCase;
 };
 
 export type ExperimentFindResponse = {
@@ -827,6 +878,8 @@ export type ExperimentInput = {
       name: EntityName;
       /** Space ID for this entity (empty string for personal space) */
       spaceId: SpaceId;
+      /** Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target. */
+      useCase?: ExperimentUseCase;
     };
     type?: "experiment";
   };
@@ -910,12 +963,39 @@ export type ExperimentPostResponse = {
 export type ExperimentType = "binary" | "multiclass" | "regression";
 
 /**
+ * Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target.
+ */
+export type ExperimentUseCase = ColumnUseCase | SpecificationUseCase;
+
+export type ExperimentUseCaseBase = {
+  costValueProfile?: CostValueProfile;
+  /** Dataset that owns the target column. Required when targetType is COLUMN; omitted when targetType is SPECIFICATION. */
+  dataSourceId?: string;
+  /** How the use case entered validation. SUGGESTION_ROLE - Suggestion Mode from a role or industry. SUGGESTION_DATASET - Suggestion Mode from a dataset schema. STATED_GOAL - the user stated the goal. REUSED_USE_CASE - the user reused a prior use case. */
+  entryType: "SUGGESTION_ROLE" | "SUGGESTION_DATASET" | "STATED_GOAL" | "REUSED_USE_CASE";
+  /** Specific prediction question validated by Sonar, synthesized once from the final questionPath answers at validatedAt; not recomputed if the conversation later revisits a prior answer. */
+  predictionGoal: string;
+  /** Final answer per questionId as of validatedAt (one entry per questionId); does not retain prior answers the user revised during the conversation. It always has a target-definition entry. A COLUMN use case also has a target-variable entry that holds only the column name, and a SPECIFICATION use case has none. */
+  questionPath: UseCaseQuestionAnswer[];
+  /** Version of the use case payload schema. */
+  schemaVersion: number;
+  /** Discriminates the confirmed target shape. COLUMN binds the target to a dataset field (dataSourceId set, and a target-variable entry in questionPath). SPECIFICATION is a dataset-free business target (dataSourceId and the target-variable entry omitted). Set whenever a target is confirmed. */
+  targetType: "COLUMN" | "SPECIFICATION";
+  /** Time when Sonar produced the retained use case. */
+  validatedAt: string;
+  /** Final validation result, frozen at validatedAt (iteration 1 writes it to the experiment at training start, not at validatedAt). VALIDATED — dataset bound, all checks passed. WARNING — dataset bound, a non-blocking risk was found and the user accepted it; rejecting a warning routes to revise an answer or drop the dataset, and dropping it persists as CONDITIONALLY_VALIDATED, not WARNING. CONDITIONALLY_VALIDATED — no dataset is bound (targetType SPECIFICATION); goal-level checks passed but data-bound checks are deferred to Epic 2. */
+  validationOutcome: "VALIDATED" | "WARNING" | "CONDITIONALLY_VALIDATED";
+};
+
+/**
  * An AutoML experiment version. This is a configuration for training
  * models within an experiment.
  */
 export type ExperimentVersion = {
   /** List of algorithms selected for model training in this version */
   algorithms?: ModelAlgorithm[];
+  /** ID of the version this version was derived from. */
+  baseVersionId?: string;
   /** Timestamp when this was created */
   createdAt: CreatedAt;
   /** ID of owner/user for this entity */
@@ -1018,6 +1098,10 @@ export type ExperimentVersionInput = {
        * If not provided, defaults to all valid algorithms for your
        * experimentType. */
       algorithms?: ModelAlgorithm[];
+      /** ID of the version this version was derived from. Must
+       * belong to the same experiment. Required when
+       * `datasetOrigin` is `same`. */
+      baseVersionId?: string;
       /** The Qlik catalog dataset ID */
       dataSetId: DataSetId;
       /** Whether this is a new or other dataset */
@@ -1635,9 +1719,13 @@ export type PredictionJobResponse = {
   /** ID of a model deployment */
   deploymentId: DeploymentId;
   details: {
+    /** @deprecated
+     * Whether the prediction job was scheduled. Deprecated. Use scheduled instead. */
     isScheduled: boolean;
     lineageSchemaUpdated?: boolean;
     outputFiles: OutputFile[];
+    /** Whether the prediction job was scheduled. */
+    scheduled: boolean;
   };
   experimentVersionNumber?: string;
   /** ID of this entity */
@@ -1740,8 +1828,11 @@ export type ProfileInsights = {
   experimentVersionId?: string;
   /** List of feature insights object, one per feature in the dataset */
   insights?: FeatureInsights[];
-  /** Is this a CSV dataset > 1GB? */
+  /** @deprecated
+   * Is this a CSV dataset > 1GB? Deprecated. Use largeCsv instead. */
   isLargeCsv?: boolean;
+  /** Whether this is a CSV dataset > 1GB. */
+  largeCsv?: boolean;
   /** Number of rows in the dataset.
    *
    * When isLargeCsv is true, this is an estimate since their metadata is
@@ -1885,6 +1976,45 @@ export type ResponseLinks = {
 export type SpaceId = string;
 
 /**
+ * Dataset-free target variant of the validated use case.
+ * @example
+ * {
+ *   entryType: "SUGGESTION_ROLE",
+ *   predictionGoal: "Predict which customers will place no order in the next 30 days.",
+ *   questionPath: [
+ *     {
+ *       answer: "Customer success",
+ *       questionId: "industry-domain"
+ *     },
+ *     {
+ *       answer: "Predict customer churn",
+ *       questionId: "candidate-use-case"
+ *     },
+ *     {
+ *       answer: "Customers who place no order within 30 days",
+ *       questionId: "target-definition"
+ *     },
+ *     {
+ *       answer: "next 30 days",
+ *       questionId: "horizon"
+ *     },
+ *     {
+ *       answer: "Retention team intervention planning.",
+ *       questionId: "intended-action"
+ *     }
+ *   ],
+ *   schemaVersion: 1,
+ *   targetType: "SPECIFICATION",
+ *   validatedAt: "2026-09-04T12:34:56Z",
+ *   validationOutcome: "CONDITIONALLY_VALIDATED"
+ * }
+ */
+export type SpecificationUseCase = ExperimentUseCaseBase & {
+  targetType?: "SPECIFICATION";
+  validationOutcome?: "CONDITIONALLY_VALIDATED";
+};
+
+/**
  * Profile metadata for a single table/dataset.
  */
 export type TableProfile = {
@@ -1937,6 +2067,13 @@ export type Transform = {
  * Timestamp when this was updated
  */
 export type UpdatedAt = string;
+
+export type UseCaseQuestionAnswer = {
+  /** User answer captured for the validation prompt. */
+  answer: string;
+  /** Stable identifier for the validation prompt. */
+  questionId: string;
+};
 
 /* -------------------------------------------------------------------------- */
 /*                              Public functions                              */
@@ -2989,6 +3126,8 @@ export type RunMlDeploymentRealtimePredictionsHttpError = {
 /**
  * Retrieves a list of experiments based on provided filter and sort
  * parameters.
+ * Use `filter=useCase pr` to return only experiments that have a use
+ * case (experimental).
  * @example
  * getMlExperiments(
  *   {
@@ -3907,6 +4046,8 @@ export type MlAPI = {
   /**
    * Retrieves a list of experiments based on provided filter and sort
    * parameters.
+   * Use `filter=useCase pr` to return only experiments that have a use
+   * case (experimental).
    * @example
    * getMlExperiments(
    *   {

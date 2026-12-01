@@ -204,6 +204,8 @@ export type OAuthClientBase = {
  * Request schema for OAuth client creation
  */
 export type OAuthClientCreateRequest = {
+  /** Access token lifetime in seconds. Must be a positive integer within the configured minimum and maximum. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted. */
+  accessTokenDuration?: number;
   /** List of allowed authentication methods for the client */
   allowedAuthMethods?: ("client_secret" | "private_key_jwt")[];
   /** Allowed grant types, only for use with appType: 'web' */
@@ -233,6 +235,8 @@ export type OAuthClientCreateRequest = {
   publicKeys?: JWK[];
   /** List of allowed redirect URIs for login */
   redirectUris?: string[];
+  /** Refresh token lifetime in seconds. Must be a positive integer within the configured minimum and maximum and greater than the effective access token lifetime. Not supported for MyQlik clients. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted. */
+  refreshTokenDuration?: number;
 };
 
 /**
@@ -305,7 +309,7 @@ export type OAuthClientSecretResponse = {
  * A JSON Patch document as defined in http://tools.ietf.org/html/rfc6902
  */
 export type OAuthClientUpdate = {
-  /** The operation to be performed */
+  /** The operation to be performed. The `remove` operation does not apply to the `/accessTokenDuration` and `/refreshTokenDuration` paths. */
   op: "add" | "remove" | "replace";
   /** The path for the given resource field to patch */
   path:
@@ -322,18 +326,31 @@ export type OAuthClientUpdate = {
     | "/jwksUri"
     | "/accessTokenDuration"
     | "/refreshTokenDuration";
-  /** The value to be used for this operation. Token expiration durations are integers in seconds, see the create request for the rules. */
+  /** The value to be used for this operation. For `/accessTokenDuration` and `/refreshTokenDuration` it is an integer number of seconds within the configured minimum and maximum, and the effective refresh token duration must be greater than the effective access token duration. */
   value?: string | number | string[];
 };
 
 /**
  * A JSON Patch document as defined in http://tools.ietf.org/html/rfc6902
  */
-export type OAuthConnectionConfigUpdate = {
-  op: "replace";
-  path: "/consentMethod";
-  value: "required" | "trusted";
-};
+export type OAuthConnectionConfigUpdate =
+  | {
+      op: "replace";
+      path: "/consentMethod";
+      value: "required" | "trusted";
+    }
+  | {
+      op: "add" | "replace";
+      path: "/accessTokenDuration";
+      /** Positive access token lifetime in seconds. */
+      value: number;
+    }
+  | {
+      op: "add" | "replace";
+      path: "/refreshTokenDuration";
+      /** Positive refresh token lifetime in seconds. Must be greater than the access token duration. */
+      value: number;
+    };
 
 /* -------------------------------------------------------------------------- */
 /*                              Public functions                              */
@@ -487,7 +504,7 @@ export type GetOAuthClientHttpError = {
 };
 
 /**
- * Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content.
+ * Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content. The `remove` operation is not supported for `/accessTokenDuration` or `/refreshTokenDuration`. Requests to update either duration using an access token issued by the OAuth client being patched are rejected with `403 Forbidden`.
  *
  * @param id The unique identifier for the OAuth client
  * @param body an object with the body content
@@ -651,7 +668,7 @@ export type DeleteOAuthClientConnectionConfigHttpError = {
 };
 
 /**
- * Get configuration for consent method and status.
+ * Retrieves the consent method and connection status for the OAuth client. For CIMD clients, also retrieves the token duration overrides.
  *
  * @param id The unique identifier for an OAuth client
  * @throws GetOAuthClientConnectionConfigHttpError
@@ -681,7 +698,7 @@ export type GetOAuthClientConnectionConfigHttpError = {
 };
 
 /**
- * Updates the consent method for the specified OAuth client.
+ * Updates the consent method for the specified OAuth client. For CIMD clients, also supports updating access and refresh token duration overrides. Requests to update either duration using an access token issued by the OAuth client whose connection config is being patched are rejected with `403 Forbidden`.
  *
  * @param id The unique identifier for the OAuth client
  * @param body an object with the body content
@@ -762,7 +779,7 @@ export type OauthClientsAPI = {
    */
   getOAuthClient: typeof getOAuthClient;
   /**
-   * Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content.
+   * Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content. The `remove` operation is not supported for `/accessTokenDuration` or `/refreshTokenDuration`. Requests to update either duration using an access token issued by the OAuth client being patched are rejected with `403 Forbidden`.
    *
    * @param id The unique identifier for the OAuth client
    * @param body an object with the body content
@@ -799,14 +816,14 @@ export type OauthClientsAPI = {
    */
   deleteOAuthClientConnectionConfig: typeof deleteOAuthClientConnectionConfig;
   /**
-   * Get configuration for consent method and status.
+   * Retrieves the consent method and connection status for the OAuth client. For CIMD clients, also retrieves the token duration overrides.
    *
    * @param id The unique identifier for an OAuth client
    * @throws GetOAuthClientConnectionConfigHttpError
    */
   getOAuthClientConnectionConfig: typeof getOAuthClientConnectionConfig;
   /**
-   * Updates the consent method for the specified OAuth client.
+   * Updates the consent method for the specified OAuth client. For CIMD clients, also supports updating access and refresh token duration overrides. Requests to update either duration using an access token issued by the OAuth client whose connection config is being patched are rejected with `403 Forbidden`.
    *
    * @param id The unique identifier for the OAuth client
    * @param body an object with the body content

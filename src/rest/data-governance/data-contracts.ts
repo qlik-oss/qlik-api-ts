@@ -76,11 +76,17 @@ export type ErrorResponse = {
 export type EvaluationStatus = "PASS" | "WARN" | "FAIL" | "ERROR";
 
 /**
- * What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset.
+ * What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint.
  * @example
  * "TRUST_SCORE_EVENT"
  */
-export type EvaluationTrigger = "PROFILE_EVENT" | "TRUST_SCORE_EVENT" | "INITIALISATION" | "MANUAL" | "CATALOG_EVENT";
+export type EvaluationTrigger =
+  | "PROFILE_EVENT"
+  | "TRUST_SCORE_EVENT"
+  | "INITIALISATION"
+  | "MANUAL"
+  | "CATALOG_EVENT"
+  | "DATA_QUALITY_EVENT";
 
 /**
  * The last evaluation result. Only present when the expectation status is ACTIVATED or DEACTIVATED.
@@ -98,7 +104,7 @@ export type ExpectationLastEvaluation = {
   expectedWarning?: number;
   /** The outcome of an evaluation. `PASS`: the measured value meets the expectation. `WARN`: the measured value is in the warning range — above the threshold but below the warning level. `FAIL`: the measured value does not meet the expectation. `ERROR`: the expectation could not be evaluated (for example the source value could not be resolved). */
   status?: EvaluationStatus;
-  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset. */
+  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. */
   trigger?: EvaluationTrigger;
 };
 
@@ -228,7 +234,7 @@ export type GetVolumeLastEvaluation = {
   expectedMin?: number;
   /** The outcome of an evaluation. `PASS`: the measured value meets the expectation. `WARN`: the measured value is in the warning range — above the threshold but below the warning level. `FAIL`: the measured value does not meet the expectation. `ERROR`: the expectation could not be evaluated (for example the source value could not be resolved). */
   status?: EvaluationStatus;
-  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset. */
+  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. */
   trigger?: EvaluationTrigger;
 };
 
@@ -267,7 +273,7 @@ export type UpdateExpectationLastEvaluation = {
   expectedWarning?: number;
   /** The outcome of an evaluation. `PASS`: the measured value meets the expectation. `WARN`: the measured value is in the warning range — above the threshold but below the warning level. `FAIL`: the measured value does not meet the expectation. `ERROR`: the expectation could not be evaluated (for example the source value could not be resolved). */
   status?: EvaluationStatus;
-  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset. */
+  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. */
   trigger?: EvaluationTrigger;
 };
 
@@ -363,7 +369,7 @@ export type UpdateVolumeLastEvaluation = {
   expectedMin?: number;
   /** The outcome of an evaluation. `PASS`: the measured value meets the expectation. `WARN`: the measured value is in the warning range — above the threshold but below the warning level. `FAIL`: the measured value does not meet the expectation. `ERROR`: the expectation could not be evaluated (for example the source value could not be resolved). */
   status?: EvaluationStatus;
-  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset. */
+  /** What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. */
   trigger?: EvaluationTrigger;
 };
 

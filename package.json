@@ -1,6 +1,6 @@
 {
   "name": "@qlik/api",
-  "version": "2.28.0",
+  "version": "2.29.0",
   "description": "Exposes functions for interacting with Qlik apis",
   "license": "ISC",
   "repository": {
@@ -145,12 +145,12 @@
     "enigma.js": "^2.15.0",
     "extend": "^3.0.2",
     "lodash-es": "^4.18.1",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "@qlik/embed-runtime": "^1.6.11",
-    "@qlik/oxfmt-config": "0.2.6",
-    "@qlik/oxlint-config": "^0.8.7",
+    "@qlik/embed-runtime": "^1.6.12",
+    "@qlik/oxfmt-config": "0.2.8",
+    "@qlik/oxlint-config": "^0.8.9",
     "@qlik/runtime-module-loader": "^1.5.4",
     "@qlik/tsconfig": "^1.1.0",
     "@types/extend": "^3.0.4",
@@ -158,17 +158,17 @@
     "@types/ws": "^8.18.2",
     "happy-dom": "^21.0.4",
     "http-server": "^14.1.1",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "^7.0.2008",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "tsdown": "^0.23.7",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "vitest-fail-on-console": "^0.10.1",
     "vitest-fetch-mock": "^0.4.5"
   },
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.25.1"
 }

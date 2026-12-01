@@ -39,16 +39,21 @@ export type DataField = {
   alias?: string;
   dataType: FieldDataType;
   description?: string;
+  /** Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use "add" rather than "replace". */
   encrypted?: boolean;
   /** A system-generated, stable identifier for this data field. This is not a classical id - there is no Catalog API to look up a DataField by this value, and it is not indexed. */
   readonly id?: string;
   readonly index?: number;
   name: string;
+  /** Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use "add" rather than "replace". */
   nullable?: boolean;
   ordinalPositionInKey?: number;
+  /** Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use "add" rather than "replace". */
   orphan?: boolean;
+  /** Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use "add" rather than "replace". */
   primaryKey?: boolean;
   properties?: Record<string, unknown>;
+  /** Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use "add" rather than "replace". */
   sensitive?: boolean;
   /** An array of system tags */
   tags?: string[];
