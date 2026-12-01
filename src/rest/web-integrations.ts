@@ -171,7 +171,7 @@ export type WebIntegrations = {
  * @throws GetWebIntegrationsHttpError
  */
 export async function getWebIntegrations(
-  query: {
+  query?: {
     /** The target web integration ID to start looking before for web integrations. Cannot be used in conjunction with startingAfter. */
     endingBefore?: string;
     /** The number of web integration entries to retrieve. */

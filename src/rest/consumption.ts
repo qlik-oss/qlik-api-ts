@@ -160,7 +160,7 @@ export type StandardListResponseProps = {
  * @throws GetConsumptionExecutionsHttpError
  */
 export async function getConsumptionExecutions(
-  query: {
+  query?: {
     actionToBlock?: string;
     /** The advanced filtering to use for the query. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for the syntax.
      *

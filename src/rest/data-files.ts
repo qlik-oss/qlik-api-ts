@@ -382,7 +382,7 @@ export type SpaceStatsResponse = {
  * @throws GetDataFilesHttpError
  */
 export async function getDataFiles(
-  query: {
+  query?: {
     /** If set to false, do not return data files with internal extensions else return all the data files. */
     allowInternalFiles?: boolean;
     /** Only return files scoped to the specified app.  If this parameter is not specified, only files that are not
@@ -613,7 +613,7 @@ export type DeleteDataFilesHttpError = {
  * @throws GetDataFilesConnectionsHttpError
  */
 export async function getDataFilesConnections(
-  query: {
+  query?: {
     /** If present, get connections with connection strings that are scoped to the given app ID. */
     appId?: string | null;
     /** If set to true, include computed space-level statistics for the spaces represented by the connections in the

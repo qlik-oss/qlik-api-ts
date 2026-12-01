@@ -628,7 +628,7 @@ export type MoveDataProductHttpError = {
  */
 export async function getDataProductChangelogs(
   dataProductId: string,
-  query: {
+  query?: {
     /** Maximum number of items to return per page. */
     limit?: number;
     /** Page number. */

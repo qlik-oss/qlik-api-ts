@@ -67,7 +67,6 @@ describe("public-runtime-api tests", () => {
         return Promise.resolve("");
       });
 
-      // @ts-expect-error ts(2554)
       const res1 = await apiKeys.getApiKeys();
       expect(invokeFetchSpy).toHaveBeenNthCalledWith(
         1,

@@ -149,7 +149,7 @@ export type Href = {
  * @throws GetAuditsHttpError
  */
 export async function getAudits(
-  query: {
+  query?: {
     /** The start/end time interval formatted in ISO 8601 to search by eventTime. For example, "?eventTime=2021-07-14T18:41:15.00Z/2021-07-14T18:41:15.99Z". */
     eventTime?: string;
     /** The case-sensitive string used to search by eventType. Retrieve a list of possible eventTypes with `/v1/audits/types`. */

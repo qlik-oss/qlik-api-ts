@@ -60,7 +60,7 @@ export type Error = {
  */
 export async function getAutomlPredictionCoordinateShap(
   predictionId: string,
-  query: {
+  query?: {
     refId?: string;
   },
   options?: ApiCallOptions,
@@ -129,7 +129,7 @@ export type CreateAutomlPredictionJobHttpError = {
  */
 export async function getAutomlPredictionNotPredictedReasons(
   predictionId: string,
-  query: {
+  query?: {
     refId?: string;
   },
   options?: ApiCallOptions,
@@ -166,7 +166,7 @@ export type GetAutomlPredictionNotPredictedReasonsHttpError = {
  */
 export async function getAutomlPredictionPredictions(
   predictionId: string,
-  query: {
+  query?: {
     refId?: string;
   },
   options?: ApiCallOptions,
@@ -203,7 +203,7 @@ export type GetAutomlPredictionPredictionsHttpError = {
  */
 export async function getAutomlPredictionShap(
   predictionId: string,
-  query: {
+  query?: {
     refId?: string;
   },
   options?: ApiCallOptions,
@@ -240,7 +240,7 @@ export type GetAutomlPredictionShapHttpError = {
  */
 export async function getAutomlPredictionSource(
   predictionId: string,
-  query: {
+  query?: {
     refId?: string;
   },
   options?: ApiCallOptions,

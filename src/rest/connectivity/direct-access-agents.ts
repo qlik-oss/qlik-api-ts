@@ -581,7 +581,7 @@ export type RestartDirectAccessAgentHttpError = {
  */
 export async function getDirectAccessAgentBenchmarks(
   agentId: string,
-  query: {
+  query?: {
     /** SCIM filter (RFC 7644 section 3.4.2.2). Filterable attributes: `name`, `status`, `concurrentReloads`, `throughput`, `totalBytesTransferred`, `dataTransmissionStartTime`, `dataTransmissionEndTime`, `connectorLatency`, `benchmarkId`, `latency`, `totalBytesRequested`, `benchmarkStartTime`, `benchmarkEndTime`. Any other attribute is rejected with `400`. */
     filter?: string;
     /** The page size */
@@ -637,7 +637,7 @@ export type GetDirectAccessAgentBenchmarksHttpError = {
  */
 export async function createDirectAccessAgentBenchmark(
   agentId: string,
-  query: {
+  query?: {
     /** The description for the benchmark task. */
     description?: string;
     /** Forces the benchmark to start regardless of the state of the agent. Does not override QCS resource limits. Use with caution. */
@@ -743,7 +743,7 @@ export type CreateDirectAccessAgentBenchmarkCancelHttpError = {
  */
 export async function getDirectAccessAgentConfigurations(
   agentId: string,
-  query: {
+  query?: {
     /** Individual properties within the agent configuration */
     queryProperties?: string[];
   },
@@ -1057,7 +1057,7 @@ export type UpdateDirectAccessAgentConnectorFileHttpError = {
  */
 export async function getDirectAccessAgentLoadPerformanceMetrics(
   agentId: string,
-  query: {
+  query?: {
     /** SCIM filter (RFC 7644 section 3.4.2.2). Filterable attributes: `name`, `status`, `concurrentReloads`, `throughput`, `totalBytesTransferred`, `dataTransmissionStartTime`, `dataTransmissionEndTime`, `connectorLatency`, `metricId`, `dataSourceId`, `dataSourceName`, `connectorUrl`, `reloadId`, `appId`, `benchmarkingReload`, `sessionAppLoad`, `approximateMaxConnectorThroughput`. Any other attribute is rejected with `400`. */
     filter?: string;
     /** The page size */

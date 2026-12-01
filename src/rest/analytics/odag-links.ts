@@ -602,7 +602,7 @@ export type ValueCountRangeV2 = {
  * @throws GetOdagLinksHttpError
  */
 export async function getOdagLinks(
-  query: {
+  query?: {
     /** Determines whether master charts of the template Analytics Application are included in the response. */
     includeCharts?: boolean;
     /** Use `optOwner` to filter results by link owner user ID. If supplied, only links owned by that user are returned. If not supplied, returns all links the current user can access. */
@@ -680,7 +680,7 @@ export type CreateOdagLinkHttpError = {
  * @throws GetOdagLinkCreatePermissionHttpError
  */
 export async function getOdagLinkCreatePermission(
-  query: {
+  query?: {
     /** When `true`, deny permission if the selection Analytics Application cannot be updated. This parameter is ignored unless `optSelectAppId` is also supplied. */
     optDenyIfSelAppNotUpdatable?: boolean;
     /** An optional parameter for specifying the ID of a selection Analytics Application. */
@@ -760,7 +760,7 @@ export type GetOdagLinksSelectionAppUsagesHttpError = {
  */
 export async function getOdagLink(
   linkId: string,
-  query: {
+  query?: {
     /** Determines whether master charts of the template Analytics Application are included in the response. */
     includeCharts?: boolean;
   },
@@ -836,7 +836,7 @@ export type UpdateOdagLinkHttpError = {
  */
 export async function getOdagLinkRequests(
   linkId: string,
-  query: {
+  query?: {
     /** An opaque handle to a client-side object that contains the reference to the link being used. */
     clientContextHandle?: string;
     /** Pass `true` if only pending requests should be returned. */

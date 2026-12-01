@@ -369,7 +369,7 @@ export type ValueType = "calculated" | "fixed";
  * @throws GetAdaptiveCardsHttpError
  */
 export async function getAdaptiveCards(
-  query: {
+  query?: {
     /** Filter by analysis type. Repeat the parameter to include multiple types. When this parameter is present, all matching results are returned regardless of ranking. */
     analysisTypes?: AnalysisTypeEnum[];
     /** Filter by app ID(s). Use this to scope results to specific apps. When combined with measures, returns only cards matching BOTH criteria (AND logic). Repeat the parameter to supply multiple app IDs (OR logic within appIds).

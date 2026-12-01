@@ -461,7 +461,7 @@ export type UiInfo = {
  * @throws GetDataSourcesHttpError
  */
 export async function getDataSources(
-  query: {
+  query?: {
     /** Filters results to the specified datasource ID. When this parameter appears multiple times, only the last value is used. */
     dataSourceId?: string;
     /** When `true`, includes connector node details in the response. */
@@ -653,7 +653,7 @@ export type GetDataSourceApiSpecsHttpError = {
  */
 export async function getDataSourceGateways(
   dataSourceId: string,
-  query: {
+  query?: {
     /** When `true`, bypasses the cache and retrieves the current gateway list from the backend. When `false` or omitted, a cached list is returned. */
     forceRefresh?: boolean;
   },

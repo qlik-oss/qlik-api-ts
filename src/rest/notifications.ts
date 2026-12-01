@@ -74,7 +74,7 @@ export type NotificationsObject = {
  * @throws GetNotificationsHttpError
  */
 export async function getNotifications(
-  query: {
+  query?: {
     /** If present, idenfies the language of the returned 'friendlyName' property. */
     locale?: string;
     /** If present, represents the 'manageableInHub' value to filter by. */

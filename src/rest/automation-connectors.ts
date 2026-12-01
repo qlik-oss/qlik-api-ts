@@ -73,7 +73,7 @@ export type PaginationLink = {
  * @throws GetAutomationConnectorsHttpError
  */
 export async function getAutomationConnectors(
-  query: {
+  query?: {
     /** Pagination cursor returned from a previous request. */
     cursor?: string;
     /** Filters the result based on the specified criteria: name. */

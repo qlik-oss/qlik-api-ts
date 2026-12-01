@@ -326,7 +326,7 @@ export type DeleteDataStoresHttpError = {
  * @throws GetDataStoresHttpError
  */
 export async function getDataStores(
-  query: {
+  query?: {
     /** Page size limit. */
     limit?: number;
     page?: number;
@@ -426,7 +426,7 @@ export type DeleteDataStoreDataAssetsHttpError = {
  */
 export async function getDataStoreDataAssets(
   dataStoreIds: string,
-  query: {
+  query?: {
     /** Page size limit. */
     limit?: number;
     page?: number;
@@ -503,7 +503,7 @@ export type DeleteDataStoreDataAssetDataSetsHttpError = {
 export async function getDataStoreDataAssetDataSets(
   dataStoreIds: string,
   dataAssetIds: string,
-  query: {
+  query?: {
     /** Page size limit. */
     limit?: number;
     page?: number;
@@ -546,7 +546,7 @@ export type GetDataStoreDataAssetDataSetsHttpError = {
  */
 export async function getDataStore(
   dataStoreId: string,
-  query: {
+  query?: {
     /** Comma-separated fields to return in the response. */
     projections?: string[];
   },

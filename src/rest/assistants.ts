@@ -614,7 +614,7 @@ export type ThreadsResult = {
  * @throws GetAssistantsHttpError
  */
 export async function getAssistants(
-  query: {
+  query?: {
     /** @deprecated
      * Optional parameter to request total count for query. */
     countTotal?: boolean;
@@ -791,7 +791,7 @@ export type GetAssistantSourcesHttpError = {
  */
 export async function getAssistantStarters(
   assistantId: string,
-  query: {
+  query?: {
     /** The number of starters to get. */
     limit?: number;
     /** Optional parameter to request the next page. */
@@ -1041,7 +1041,7 @@ export type UpdateAssistantStarterFollowupHttpError = {
  */
 export async function getAssistantThreads(
   assistantId: string,
-  query: {
+  query?: {
     /** Optional parameter to filter threads. */
     filter?: string;
     /** The number of assistants to get. */
@@ -1195,7 +1195,7 @@ export type StreamAssistantThreadHttpError = {
 export async function getAssistantThreadInteractions(
   assistantId: string,
   threadId: string,
-  query: {
+  query?: {
     /** The number of feedback to get. */
     limit?: number;
     /** Optional parameter to request the next page. */

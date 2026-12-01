@@ -132,7 +132,7 @@ export type Tasks = {
  * @throws GetReloadTasksHttpError
  */
 export async function getReloadTasks(
-  query: {
+  query?: {
     /** The case sensitive string used to search for a task by app ID. */
     appId?: string;
     /** The maximum number of resources to return for a request. The limit must be an integer between 1 and 100 (inclusive). */

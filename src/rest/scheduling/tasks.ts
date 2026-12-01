@@ -615,7 +615,7 @@ export type TaskTopology = {
  * @throws GetTasksHttpError
  */
 export async function getTasks(
-  query: {
+  query?: {
     /** Advanced filter expression using RFC 7644 SCIM syntax. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for syntax details. All comparisons are case-insensitive. Supported fields: `name`, `enabled`, `resourceId`, `ownerId`, `spaceId`, `createdAt`, `updatedAt`, `updatedBy`, `lastStatus`, `lastTriggeredBy`, `lastStartedAt`, `lastEndedAt`, `lastExecutedAs`, and `triggerType`. */
     filter?: string;
     /** Maximum number of tasks to return per page. */
@@ -926,7 +926,7 @@ export type ReloadTasksResourceOnTimeScheduleHttpError = {
  */
 export async function getTaskResourceRuns(
   id: string,
-  query: {
+  query?: {
     /** Maximum number of task runs to return per page. */
     limit?: number;
     /** Cursor token for fetching the next page of results. */
@@ -1100,7 +1100,7 @@ export type UpdateTaskHttpError = {
  */
 export async function startTask(
   id: string,
-  query: {
+  query?: {
     /** The origin of the trigger. Defaults to `manual`. For event-triggered tasks, this can be the name of the triggering task. */
     source?: string;
   },
@@ -1138,7 +1138,7 @@ export type StartTaskHttpError = {
  */
 export async function getTaskGraphAncestors(
   id: string,
-  query: {
+  query?: {
     /** Maximum ancestor depth to traverse breadth-first. */
     level?: number;
     /** When `true`, includes the full task document for each accessible vertex in the response. */
@@ -1176,7 +1176,7 @@ export type GetTaskGraphAncestorsHttpError = {
  */
 export async function getTaskGraphChildren(
   id: string,
-  query: {
+  query?: {
     /** Advanced filter expression using RFC 7644 SCIM syntax. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for syntax details. All comparisons are case-insensitive. Supported fields: `name`, `enabled`, `resourceId`, `ownerId`, `spaceId`, `createdAt`, `updatedAt`, `updatedBy`, `lastStatus`, `lastTriggeredBy`, `lastStartedAt`, `lastEndedAt`, `lastExecutedAs`, and `triggerType`. */
     filter?: string;
     /** Maximum number of tasks to return per page. */
@@ -1249,7 +1249,7 @@ export type GetTaskGraphChildrenHttpError = {
  */
 export async function getTaskGraphDescendants(
   id: string,
-  query: {
+  query?: {
     /** Maximum descendant depth to traverse breadth-first. */
     level?: number;
     /** When `true`, includes the full task document for each accessible vertex in the response. */
@@ -1287,7 +1287,7 @@ export type GetTaskGraphDescendantsHttpError = {
  */
 export async function getTaskGraphParents(
   id: string,
-  query: {
+  query?: {
     /** Advanced filter expression using RFC 7644 SCIM syntax. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for syntax details. All comparisons are case-insensitive. Supported fields: `name`, `enabled`, `resourceId`, `ownerId`, `spaceId`, `createdAt`, `updatedAt`, `updatedBy`, `lastStatus`, `lastTriggeredBy`, `lastStartedAt`, `lastEndedAt`, `lastExecutedAs`, and `triggerType`. */
     filter?: string;
     /** Maximum number of tasks to return per page. */
@@ -1360,7 +1360,7 @@ export type GetTaskGraphParentsHttpError = {
  */
 export async function getTaskSubgraph(
   id: string,
-  query: {
+  query?: {
     /** Maximum ancestor and descendant depth to traverse breadth-first. */
     level?: number;
     /** When `true`, includes the full task document for each accessible vertex in the response. */
@@ -1398,7 +1398,7 @@ export type GetTaskSubgraphHttpError = {
  */
 export async function getTaskRuns(
   id: string,
-  query: {
+  query?: {
     /** Maximum number of task runs to return per page. */
     limit?: number;
     /** Cursor token for fetching the next page of results. */

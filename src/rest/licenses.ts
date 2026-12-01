@@ -452,7 +452,7 @@ export type SettingsBody = {
  * @throws GetLicenseAssignmentsHttpError
  */
 export async function getLicenseAssignments(
-  query: {
+  query?: {
     /** The filter for finding entries. */
     filter?: string;
     /** The preferred number of entries to return. */
@@ -588,7 +588,7 @@ export type UpdateLicenseAssignmentsHttpError = {
  * @throws GetLicenseConsumptionHttpError
  */
 export async function getLicenseConsumption(
-  query: {
+  query?: {
     /** The SCIM filter for the query. Filterable property is "endTime". */
     filter?: string;
     /** The preferred number of entries to return. */

@@ -174,7 +174,7 @@ export type FilterOrphanedDataCredentialsHttpError = {
  */
 export async function deleteDataCredential(
   qID: string,
-  query: {
+  query?: {
     /** If set to true, credentialId in the query will be interpreted as credential's name */
     byCredentialName?: boolean;
   },
@@ -217,7 +217,7 @@ export type DeleteDataCredentialHttpError = {
  */
 export async function getDataCredential(
   qID: string,
-  query: {
+  query?: {
     /** If set to true, credentialId in the query will be interpreted as credential's name */
     byCredentialName?: boolean;
   },

@@ -174,7 +174,7 @@ export type FilterOrphanDataCredentialsHttpError = {
  */
 export async function deleteDataCredential(
   qID: string,
-  query: {
+  query?: {
     /** When `true`, the value of the `credentialId` in the query is interpreted as the credential's name rather than its unique identifier. */
     byCredentialName?: boolean;
   },
@@ -217,7 +217,7 @@ export type DeleteDataCredentialHttpError = {
  */
 export async function getDataCredential(
   qID: string,
-  query: {
+  query?: {
     /** When `true`, the value of the `credentialId` in the query is interpreted as the credential's name rather than its unique identifier. */
     byCredentialName?: boolean;
   },

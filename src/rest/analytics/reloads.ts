@@ -178,7 +178,7 @@ export type Weight = number;
  * @throws GetReloadsHttpError
  */
 export async function getReloads(
-  query: {
+  query?: {
     /** The UUID formatted string used to search for an app's reload history entries. Required unless the caller is a TenantAdmin, who may omit it to list all reload history in the tenant. */
     appId?: string;
     /** SCIM filter expression used to search for reloads.

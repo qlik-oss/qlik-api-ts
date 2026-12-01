@@ -370,7 +370,7 @@ export type OAuthConnectionConfigUpdate =
  * @throws GetOAuthClientsHttpError
  */
 export async function getOAuthClients(
-  query: {
+  query?: {
     /** The filter query that should be used to filter the list of oauth clients.  The filter syntax is defined in RFC 7644. Valid attributes for filtering are `clientId`, `clientName`, `appType`, `tenantId`, and `createdByType`. */
     filter?: string;
     /** The number of OAuth client entries to retrieve. */

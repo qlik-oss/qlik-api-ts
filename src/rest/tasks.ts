@@ -302,7 +302,7 @@ export type TaskMetadata = {
  * @throws GetTasksHttpError
  */
 export async function getTasks(
-  query: {
+  query?: {
     /** The maximum number of resources to return for a request. */
     limit?: number;
     /** The page cursor. */
@@ -384,7 +384,7 @@ export type CreateTaskHttpError = {
  */
 export async function getTasksResourceRuns(
   id: string,
-  query: {
+  query?: {
     /** The maximum number of task runs to return for a request. */
     limit?: number;
     /** The page cursor. */
@@ -521,7 +521,7 @@ export type UpdateTaskHttpError = {
  */
 export async function startTask(
   id: string,
-  query: {
+  query?: {
     /** Indicates the origin of the trigger. If not provided, defaults to 'manual'. For event-triggered tasks, this can be the name of the triggering task. */
     source?: string;
   },
@@ -559,7 +559,7 @@ export type StartTaskHttpError = {
  */
 export async function getTaskRuns(
   id: string,
-  query: {
+  query?: {
     /** The maximum number of task runs to return for a request. */
     limit?: number;
     /** The page cursor. */

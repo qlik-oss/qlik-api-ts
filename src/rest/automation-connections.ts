@@ -176,7 +176,7 @@ export type PaginationLink = {
  * @throws GetAutomationConnectionsHttpError
  */
 export async function getAutomationConnections(
-  query: {
+  query?: {
     /** Pagination cursor returned from a previous request. */
     cursor?: string;
     /** Filters the result based on the specified criteria: name, connectorId, ownerId, or spaceId. */
@@ -268,7 +268,7 @@ export type CreateAutomationConnectionHttpError = {
  */
 export async function deleteAutomationConnection(
   id: string,
-  query: {
+  query?: {
     /** When true, the automation connection will be deleted regardless of its usage by any automations. */
     forced?: boolean;
   },

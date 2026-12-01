@@ -391,7 +391,7 @@ export type SearchLineageGraphImpact503HttpError = {
  */
 export async function getLineageGraphImpactOverview(
   id: string,
-  query: {
+  query?: {
     /** The number of downstream resource levels nodes to retrieve. (5 if not provided, -1 means unlimited and 1 means direct lineage) */
     down?: number;
   },
@@ -537,7 +537,7 @@ export type GetLineageGraphImpactSource503HttpError = {
  */
 export async function getLineageGraphNode(
   id: string,
-  query: {
+  query?: {
     /** To collapse internal nodes, set to true, false otherwise. */
     collapse?: boolean;
     /** The graph level to retrieve. */

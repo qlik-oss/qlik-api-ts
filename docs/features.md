@@ -40,7 +40,7 @@ Requests that need parameters are all using documented types inherited from the 
 import { getSpaces, createSpace } from "@qlik/api/spaces";
 
 try {
-  let { data: spaceList } = await getSpaces({});
+  let { data: spaceList } = await getSpaces();
   // spaceList has 2 items
   const { data: space } = await createSpace({ name: "My space", description: "description", type: "shared" });
   // the call above automatically adds a csrf-token header. If no csrf-token has been fetched yet it will first fetch it.

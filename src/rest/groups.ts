@@ -306,7 +306,7 @@ export type SettingsPatchSchema = SettingsPatch[];
  * @throws GetGroupsHttpError
  */
 export async function getGroups(
-  query: {
+  query?: {
     /** The advanced filtering to use for the query. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for the syntax. Cannot be combined with any of the fields marked as deprecated. All conditional statements within this query parameter are case insensitive. */
     filter?: string;
     /** The number of groups to retrieve. */

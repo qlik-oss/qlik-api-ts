@@ -348,7 +348,7 @@ export type UsageObject = {
  * @throws GetAutomationsHttpError
  */
 export async function getAutomations(
-  query: {
+  query?: {
     /** Pagination cursor returned from a previous request. */
     cursor?: string;
     /** Allowed filters: `name`, `runMode`, `lastRunStatus`, `ownerId`, `spaceId`. */
@@ -848,7 +848,7 @@ export type MoveAutomationHttpError = {
  */
 export async function getAutomationRuns(
   id: string,
-  query: {
+  query?: {
     /** Pagination cursor returned from a previous request. */
     cursor?: string;
     /** Allowed filters: `status`, `context`, `startTime`, `title`, `spaceId`, `ownerId`, `executedById`, `billable`. */

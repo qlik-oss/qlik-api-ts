@@ -994,7 +994,7 @@ export type UserIDRecipientPersist = {
  * @throws GetSharingTasksHttpError
  */
 export async function getSharingTasks(
-  query: {
+  query?: {
     /** the filter by sharing task resource app id. TenantAdmin users may omit this parameter to list all sharing-tasks in the tenant. */
     appid?: string;
     /** Indicates if task with the status DELETING should be excluded from the list */
@@ -1267,7 +1267,7 @@ export type DeleteSharingTaskHttpError = {
  */
 export async function getSharingTask(
   taskId: string,
-  query: {
+  query?: {
     /** Determines whether to update the `lastViewed` property for the sharing task, which is used to determine whether the sharing task is still in use. If set to `true`, this will be updated to current time. */
     isViewChart?: boolean;
   },
@@ -1367,7 +1367,7 @@ export type CancelSharingTaskHttpError = {
  */
 export async function getSharingTaskExecutions(
   taskId: string,
-  query: {
+  query?: {
     /** Limit the returned result set */
     limit?: number;
     /** The cursor to the next page of data. Only one of next or previous may be specified. */
@@ -1417,7 +1417,7 @@ export type GetSharingTaskExecutionsHttpError = {
 export async function getSharingTaskExecution(
   taskId: string,
   executionId: string,
-  query: {
+  query?: {
     /** Filter by status. If not present then no filtering is done on the status. This is only relevant when requesting latest execution. */
     status?: "successful" | "failed" | "cancelled";
   },
@@ -1457,7 +1457,7 @@ export async function getSharingTaskExecutionFile(
   taskId: string,
   executionId: string,
   fileAlias: string,
-  query: {
+  query?: {
     /** Filter by status. If not present then no filtering is done on the status. This is only relevant when requesting latest execution. */
     status?: "successful" | "failed" | "cancelled";
   },

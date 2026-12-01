@@ -76,7 +76,7 @@ export type OauthTokenPage = {
  * @throws GetOauthTokensHttpError
  */
 export async function getOauthTokens(
-  query: {
+  query?: {
     /** The maximum number of tokens to return. */
     limit?: number;
     /** The target page. */

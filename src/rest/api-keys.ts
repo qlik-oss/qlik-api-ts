@@ -188,7 +188,7 @@ export type ApiKeyPage = {
  * @throws GetApiKeysHttpError
  */
 export async function getApiKeys(
-  query: {
+  query?: {
     /** The user ID that created the API key. */
     createdByUser?: string;
     /** Get resources with IDs that are lower than the target resource ID. Cannot be used in conjunction with startingAfter. */

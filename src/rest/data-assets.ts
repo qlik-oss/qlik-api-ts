@@ -151,7 +151,7 @@ export type CreateDataAssetHttpError = {
  */
 export async function getDataAsset(
   dataAssetId: string,
-  query: {
+  query?: {
     /** Comma-separated fields to return in the response. */
     projections?: string[];
   },

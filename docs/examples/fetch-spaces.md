@@ -18,7 +18,7 @@ const x = {
 auth.setDefaultHostConfig(x);
 
 async function main() {
-  const { data: mySpaces } = await spaces.getSpaces({});
+  const { data: mySpaces } = await spaces.getSpaces();
   console.log(mySpaces.data); // the data response (list of spaces)
 }
 
@@ -40,7 +40,7 @@ const hostConfig = {
 auth.setDefaultHostConfig(hostConfig);
 
 async function main() {
-  const { data: mySpaces } = await spaces.getSpaces({});
+  const { data: mySpaces } = await spaces.getSpaces();
   console.log(mySpaces.data); // the data response (list of spaces)
 }
 

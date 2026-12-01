@@ -1,5 +1,11 @@
 # @qlik/api
 
+## 2.29.1
+
+### Patch Changes
+
+- Operations whose query parameters are all optional can now be called without a query argument, for example `spaces.getSpaces()`.
+
 ## 2.29.0
 
 ### Minor Changes

@@ -147,7 +147,7 @@ export type NoActiveBrand = unknown;
  * @throws GetBrandsHttpError
  */
 export async function getBrands(
-  query: {
+  query?: {
     /** Cursor to previous. */
     endingBefore?: string;
     /** Maximum number of brands to retrieve. */

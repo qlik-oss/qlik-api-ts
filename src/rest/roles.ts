@@ -187,7 +187,7 @@ export type Role = {
  * @throws GetRolesHttpError
  */
 export async function getRoles(
-  query: {
+  query?: {
     /** The advanced filtering to use for the query. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for the syntax. All conditional statements within this query parameter are case insensitive. */
     filter?: string;
     /** The number of roles to retrieve. */

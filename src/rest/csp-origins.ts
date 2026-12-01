@@ -99,7 +99,7 @@ export type Link = {
  * @throws GetCSPEntriesHttpError
  */
 export async function getCSPEntries(
-  query: {
+  query?: {
     /** Filter resources by directive 'childSrc', true/false. */
     childSrc?: boolean;
     /** Filter resources by directive 'connectSrc', true/false. */

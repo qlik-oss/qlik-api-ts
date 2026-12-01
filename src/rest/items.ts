@@ -312,7 +312,7 @@ export type SpaceTypeEnum = "shared" | "managed" | "personal" | "data";
  * @throws GetItemsHttpError
  */
 export async function getItems(
-  query: {
+  query?: {
     /** The collection's unique identifier. Used to filter for items with a specific tag (collection type `public`), or collection. */
     collectionId?: string;
     /** User's unique identifier. */
@@ -542,7 +542,7 @@ export type UpdateItemHttpError = {
  */
 export async function getItemCollections(
   itemId: string,
-  query: {
+  query?: {
     /** The maximum number of resources to return for a request. The limit must be an integer between 1 and 100 (inclusive). */
     limit?: number;
     /** The case-sensitive string used to search for a collection by name. */
@@ -592,7 +592,7 @@ export type GetItemCollectionsHttpError = {
  */
 export async function getPublishedItems(
   itemId: string,
-  query: {
+  query?: {
     /** The maximum number of resources to return for a request. The limit must be an integer between 1 and 100 (inclusive). */
     limit?: number;
     /** The cursor to the next page of resources. Provide either the next or prev cursor, but not both. */

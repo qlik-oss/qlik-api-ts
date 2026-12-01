@@ -496,7 +496,7 @@ export type RestartDirectAccessAgentHttpError = {
  */
 export async function createDirectAccessAgentBenchmark(
   agentId: string,
-  query: {
+  query?: {
     /** The description for the benchmark task. */
     description?: string;
     /** Forces the benchmark to start regardless of the state of the agent. Does not override QCS resource limits. Use with caution. */
@@ -608,7 +608,7 @@ export type CreateDirectAccessAgentBenchmarkCancelHttpError = {
  */
 export async function getDirectAccessAgentConfiguration(
   agentId: string,
-  query: {
+  query?: {
     /** Individual properties within the agent configuration */
     queryProperties?: string[];
   },

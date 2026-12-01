@@ -252,7 +252,7 @@ export type WebhookResponseBase = {
  * @throws GetWebhooksHttpError
  */
 export async function getWebhooks(
-  query: {
+  query?: {
     /** Filter resources by user that created it. */
     createdByUserId?: string;
     /** Filter resources by enabled true/false. */
@@ -514,7 +514,7 @@ export type UpdateWebhookHttpError = {
  */
 export async function getWebhookDeliveries(
   id: string,
-  query: {
+  query?: {
     /** Filter resources by event-type. */
     eventType?: string;
     /** Maximum number of deliveries to retrieve. */

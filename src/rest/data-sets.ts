@@ -390,7 +390,7 @@ export type CreateDataSetHttpError = {
  */
 export async function getDataSet(
   dataSetId: string,
-  query: {
+  query?: {
     /** Comma-separated fields to return in the response. */
     projections?: string[];
   },
@@ -506,7 +506,7 @@ export type UpdateDataSetHttpError = {
  */
 export async function getDataSetProfiles(
   dataSetId: string,
-  query: {
+  query?: {
     /** Comma-separated data connection IDs. */
     dataConnectionIds?: string[];
     /** Page size limit. */

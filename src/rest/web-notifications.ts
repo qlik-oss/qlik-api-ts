@@ -122,7 +122,7 @@ export type Notifications = {
  * @throws GetNotificationsHttpError
  */
 export async function getNotifications(
-  query: {
+  query?: {
     /** The number of notification entries to retrieved. */
     limit?: number;
     /** Page number */

@@ -639,7 +639,7 @@ export type UserIDRecipient = {
  * @throws GetDataAlertsHttpError
  */
 export async function getDataAlerts(
-  query: {
+  query?: {
     /** The app ID you would like to filter by */
     appID?: string;
     /** The conditionId you would like to filter by */
@@ -1052,7 +1052,7 @@ export type GetDataAlertExecutionHttpError = {
  */
 export async function getDataAlertRecipientStats(
   alertId: string,
-  query: {
+  query?: {
     /** The name of the groups you would like to filter by */
     groups?: string[];
     /** Sort the returned result set by the specified field */
@@ -1094,7 +1094,7 @@ export type GetDataAlertRecipientStatsHttpError = {
  */
 export async function getDataAlertExecutions(
   taskId: string,
-  query: {
+  query?: {
     /** Filter by condition id related to the executions. */
     conditionId?: string;
     /** Filter by whether the alerting task execution status is FINISHED or FAILED. */

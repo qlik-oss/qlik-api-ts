@@ -441,7 +441,7 @@ export type SemanticTypesExportEnvelope = {
  * @throws GetSemanticTypesHttpError
  */
 export async function getSemanticTypes(
-  query: {
+  query?: {
     /** A comma-separated list of fields to include in the response. The `id` field is always returned regardless of this filter. */
     fields?: string;
     /** Used to get semantic types with given ids. */
@@ -633,7 +633,7 @@ export type DeleteSemanticTypeHttpError = {
  */
 export async function getSemanticType(
   semanticTypeId: string,
-  query: {
+  query?: {
     /** A comma-separated list of fields to include in the response. The `id` field is always returned regardless of this filter. */
     fields?: string;
   },
@@ -703,7 +703,7 @@ export type PatchSemanticTypeHttpError = {
  */
 export async function getSemanticTypeDatasetFields(
   semanticTypeId: string,
-  query: {
+  query?: {
     /** Number of items per page. */
     limit?: number;
     /** Page number for pagination (1-based). */

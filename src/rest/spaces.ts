@@ -337,7 +337,7 @@ export type Spaces = {
  * @throws GetSpacesHttpError
  */
 export async function getSpaces(
-  query: {
+  query?: {
     /** Action on space. Supports only "?action=publish". */
     action?: string;
     /** Environment name to filter by. For example, "?environment.name=Development". Use an empty value to return spaces with no environment. */
@@ -569,7 +569,7 @@ export type UpdateSpaceHttpError = {
  */
 export async function getSpaceAssignments(
   spaceId: string,
-  query: {
+  query?: {
     /** Filters assignment for a specific assigneeid. */
     assigneeId?: string;
     /** Maximum number of assignments to return. */
@@ -749,7 +749,7 @@ export type UpdateSpaceAssignmentHttpError = {
  */
 export async function getSpaceShares(
   spaceId: string,
-  query: {
+  query?: {
     /** The ID of the group to which the resource is shared. */
     groupId?: string;
     /** Maximum number of shares to return. */

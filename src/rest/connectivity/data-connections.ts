@@ -347,7 +347,7 @@ export type TopLevelLink = {
  * @throws GetDataConnectionsHttpError
  */
 export async function getDataConnections(
-  query: {
+  query?: {
     /** When `true`, sorting is applied case-insensitively. Only applies when `sort` is also specified. */
     caseinsensitive?: boolean;
     /** Provides an alternate name to be used for data[] element in GET response. */
@@ -546,7 +546,7 @@ export type UpdateDataConnectionsHttpError = {
  */
 export async function deleteDataConnection(
   qID: string,
-  query: {
+  query?: {
     /** Filter connections by space ID. */
     spaceId?: string;
     /** When set to `connectionname`, the value of the connection ID in the path is interpreted as the connection's name rather than its unique identifier. */
@@ -597,7 +597,7 @@ export type DeleteDataConnectionHttpError = {
  */
 export async function getDataConnection(
   qID: string,
-  query: {
+  query?: {
     /** When `true`, the value of the `credentialId` in the query is interpreted as the credential's name rather than its unique identifier. */
     byCredentialName?: boolean;
     /** Filter by credential ID. */

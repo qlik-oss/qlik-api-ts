@@ -2094,7 +2094,7 @@ export type UseCaseQuestionAnswer = {
  * @throws GetMlDeploymentsHttpError
  */
 export async function getMlDeployments(
-  query: {
+  query?: {
     /** Deployment fields by which you can filter responses.<br><br>
      * - `spaceId` ID string (or empty string for personal space) - ID of space in which deployment(s) exist
      * - `modelId` UUID string - By model ID
@@ -2430,7 +2430,7 @@ export type DeactivateModelsMlDeploymentHttpError = {
  */
 export async function getMlDeploymentAliases(
   deploymentId: string,
-  query: {
+  query?: {
     /** Alias fields by which you can filter responses
      * - `name` string - Aliases with exact name
      * - `modelId` UUID string - By model ID
@@ -2662,7 +2662,7 @@ export type RunMlDeploymentAliaseRealtimePredictionsHttpError = {
  */
 export async function getMlDeploymentBatchPredictions(
   deploymentId: string,
-  query: {
+  query?: {
     /** Batch prediction fields by which you can filter responses.<br><br>
      * - `aliasId` UUID string - ID of an alias within the batch prediction
      * - `createdBy` ID string
@@ -3141,7 +3141,7 @@ export type RunMlDeploymentRealtimePredictionsHttpError = {
  * @throws GetMlExperimentsHttpError
  */
 export async function getMlExperiments(
-  query: {
+  query?: {
     /** Experiment fields by which you can filter responses within this tenant
      * - `ownerId` ID string - ID of the owner/user that created the experiment
      * - `spaceId` ID string (or empty string for personal space) - ID of the space where the experiment is saved.
@@ -3348,7 +3348,7 @@ export type RecommendModelsMlExperimentHttpError = {
  */
 export async function getMlExperimentModels(
   experimentId: string,
-  query: {
+  query?: {
     /** Model fields you can filter by:<br><br>
      *
      * - `experimentVersionId` UUID string - Find by experiment version ID
@@ -3449,7 +3449,7 @@ export type GetMlExperimentModelHttpError = {
  */
 export async function getMlExperimentVersions(
   experimentId: string,
-  query: {
+  query?: {
     /** Experiment version filter options
      * - `isRunning` boolean - Is the experiment version running (training models)?
      * - `isSettled` boolean - Is the experiment version settled?
@@ -3702,7 +3702,7 @@ export type CreateMlProfileInsightHttpError = {
  */
 export async function getMlProfileInsightWithQuery(
   dataSetId: string,
-  query: {
+  query?: {
     /** The optional experiment type for profile-insights GET requests after
      * this is known. */
     experimentType?: ExperimentType;

@@ -114,7 +114,7 @@ export type UploadTempFileHttpError = {
  */
 export async function downloadTempFile(
   id: string,
-  query: {
+  query?: {
     /** Set to "1" to download the file in inline mode. Useful for displaying a preview of the file in a browser. */
     inline?: string;
   },

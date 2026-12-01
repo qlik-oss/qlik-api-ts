@@ -556,7 +556,7 @@ export type SyncHistoryResult = {
  * @throws GetKnowledgebasesHttpError
  */
 export async function getKnowledgebases(
-  query: {
+  query?: {
     /** @deprecated
      * Optional parameter to request total count for query */
     countTotal?: boolean;
@@ -930,7 +930,7 @@ export type DownloadKnowledgebaseDatasourceHttpError = {
 export async function syncKnowledgebaseDatasource(
   id: string,
   datasourceId: string,
-  query: {
+  query?: {
     /** Optional parameter to migrate indexed files to docdetails collection */
     migrate?: boolean;
   },
@@ -968,7 +968,7 @@ export type SyncKnowledgebaseDatasourceHttpError = {
 export async function getKnowledgebaseDatasourceHistories(
   id: string,
   datasourceId: string,
-  query: {
+  query?: {
     /** The number of knowledgebases to get. */
     limit?: number;
     /** Optional parameter to request the next page. */
@@ -1148,7 +1148,7 @@ export type CreateKnowledgebaseDatasourceScheduleHttpError = {
  */
 export async function getKnowledgebaseHistories(
   id: string,
-  query: {
+  query?: {
     /** The number of sync histories to get. */
     limit?: number;
     /** Optional parameter to request the next page. */

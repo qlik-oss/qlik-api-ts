@@ -551,7 +551,7 @@ export type TermsResult = {
  * @throws GetGlossariesHttpError
  */
 export async function getGlossaries(
-  query: {
+  query?: {
     /** Optional parameter to request total count for query */
     countTotal?: boolean;
     /** The number of glossaries to get. */
@@ -835,7 +835,7 @@ export type ExportGlossaryHttpError = {
  */
 export async function getGlossaryCategories(
   id: string,
-  query: {
+  query?: {
     /** Optional parameter to request total count for query */
     countTotal?: boolean;
     /** The number of terms to get. */
@@ -1060,7 +1060,7 @@ export type UpdateGlossaryCategoryHttpError = {
  */
 export async function getGlossaryTerms(
   id: string,
-  query: {
+  query?: {
     /** Optional parameter to request total count for query */
     countTotal?: boolean;
     /** Optional SCIM filter to be used to filter terms
@@ -1344,7 +1344,7 @@ export type ChangeGlossaryTermStatusHttpError = {
 export async function getGlossaryTermLinks(
   id: string,
   termId: string,
-  query: {
+  query?: {
     /** Optional parameter to request total count for query */
     countTotal?: boolean;
     /** Optional SCIM filter to be used to filter terms */
@@ -1430,7 +1430,7 @@ export type CreateGlossaryTermLinkHttpError = {
 export async function getGlossaryTermRevisions(
   id: string,
   termId: string,
-  query: {
+  query?: {
     /** Optional parameter to request total count for query */
     countTotal?: boolean;
     /** The number of terms to get. */

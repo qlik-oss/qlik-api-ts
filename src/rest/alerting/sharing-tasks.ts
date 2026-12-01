@@ -161,7 +161,7 @@ export type TemplateMetadata = {
  */
 export async function getSharingTaskTaskExecutions(
   taskId: string,
-  query: {
+  query?: {
     /** The filter for finding entries. */
     filter?: string;
     /** The maximum number of entries to return. */

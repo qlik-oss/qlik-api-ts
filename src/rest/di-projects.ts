@@ -611,7 +611,7 @@ export type ValidateTaskReq = unknown;
  * @throws GetDiProjectsHttpError
  */
 export async function getDiProjects(
-  query: {
+  query?: {
     /** Filter by space id */
     spaceId?: string;
   },
@@ -677,7 +677,7 @@ export type CreateDiProjectHttpError = {
  */
 export async function getDiProject(
   actionId: string,
-  query: {
+  query?: {
     /** Specifies whether to include detailed status information in the response. Set to `true` to return detailed information. */
     detailed?: boolean;
   },
@@ -922,7 +922,7 @@ export type ValidateDiProjectHttpError = {
  */
 export async function getDiProjectExportVariables(
   projectId: string,
-  query: {
+  query?: {
     /** Recalculate the bindings if true, otherwise saved bindings are returned. */
     recalculate?: boolean;
   },

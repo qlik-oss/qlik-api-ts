@@ -193,7 +193,7 @@ export type ListIPPoliciesResult = {
  * @throws GetIpPoliciesHttpError
  */
 export async function getIpPolicies(
-  query: {
+  query?: {
     /** A comma-separated list of fields to limit in the response. */
     fields?: string;
     /** The advanced filtering to use for the query. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for the syntax. All conditional statements within this query parameter are case insensitive.

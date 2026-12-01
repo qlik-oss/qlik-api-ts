@@ -399,7 +399,7 @@ export type Users = {
  * @throws GetUsersHttpError
  */
 export async function getUsers(
-  query: {
+  query?: {
     /** A comma-delimited string of the requested fields per entity. If the 'links' value is omitted, then the entity HATEOAS link will also be omitted. */
     fields?: string;
     /** The advanced filtering to use for the query. Refer to [RFC 7644](https://datatracker.ietf.org/doc/rfc7644/) for the syntax. Cannot be combined with any of the fields marked as deprecated. All conditional statements within this query parameter are case insensitive.
@@ -716,7 +716,7 @@ export type DeleteUserHttpError = {
  */
 export async function getUser(
   userId: string,
-  query: {
+  query?: {
     /** A comma-delimited string of the requested fields per entity. If the 'links' value is omitted, then the entity HATEOAS link will also be omitted. */
     fields?: string;
   },

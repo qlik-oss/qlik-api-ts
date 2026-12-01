@@ -342,7 +342,7 @@ export type GetChangeStoreHttpError = {
  */
 export async function getChangeStoreChanges(
   storeId: string,
-  query: {
+  query?: {
     /** A SCIM filter expression used to filter the result.
      * The filter parameter allows complex logical expressions using comparison operators and grouping.
      * - **Supported attributes:** `committed`, `cellKey.columnId`, `columnId`, `createdBy`, `createdAt`, `updatedAt`
@@ -401,7 +401,7 @@ export type GetChangeStoreChangesHttpError = {
  */
 export async function getChangeStoreChangesTabularViews(
   storeId: string,
-  query: {
+  query?: {
     /** When set to true, the records returned by this endpoint will include the latest change (if available) for each editable column in the record. This parameter should be used in combination with a filter on updatedAt for use cases that require all editable columns to be included in each response. */
     expandRow?: boolean;
     /** A SCIM filter expression used to filter the result.
@@ -458,7 +458,7 @@ export type GetChangeStoreChangesTabularViewsHttpError = {
  */
 export async function getChangeStoreEditableColumns(
   storeId: string,
-  query: {
+  query?: {
     /** A SCIM filter expression used to filter the result.
      * The filter parameter allows complex logical expressions using comparison operators and grouping.
      * - **Supported attributes:** `referenceId`, `spaceId`, `createdBy`, `type`, `columnName`, `usedBy.appId`, `usedBy.chartId`

@@ -185,7 +185,7 @@ export type UiInfo = {
  * @throws GetDataSourcesHttpError
  */
 export async function getDataSources(
-  query: {
+  query?: {
     /** Filtering on datasourceID, when multiple dataSourceId are set in query, last dataSourceId will be used */
     dataSourceId?: string;
     /** Determines if provider detail is returned */
@@ -267,7 +267,7 @@ export type GetDataSourceApiSpecsHttpError = {
  */
 export async function getDataSourceGateways(
   dataSourceId: string,
-  query: {
+  query?: {
     /** Force to get a refreshed list from backend. Cached list will be returned if not set or set to false. */
     forceRefresh?: boolean;
   },

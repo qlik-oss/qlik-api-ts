@@ -404,7 +404,7 @@ export type Sortedcomparisontables = {
 export async function getAppEvaluationComparison(
   baselineId: string,
   comparisonId: string,
-  query: {
+  query?: {
     /** When `true`, includes all comparison entries regardless of significance. */
     all?: boolean;
     /** The output format for the response. Accepts `json` or `xml`. */
@@ -482,7 +482,7 @@ export type GetAppEvaluationComparisonXmlHttpError = {
  */
 export async function getAppEvaluation(
   id: string,
-  query: {
+  query?: {
     /** When `true`, includes full app evaluation details in the response. */
     all?: boolean;
     /** The output format for the response. Accepts `json` or `xml`. */
@@ -586,7 +586,7 @@ export type RestoreAppHttpError = {
  */
 export async function getAppEvaluations(
   guid: string,
-  query: {
+  query?: {
     /** When `true`, includes full evaluation details in each result. When `false`, detail fields are omitted. */
     all?: boolean;
     /** When `true`, adds file download headers to the response. */

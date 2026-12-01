@@ -65,7 +65,7 @@ export type Quota = {
  * @throws GetQuotasHttpError
  */
 export async function getQuotas(
-  query: {
+  query?: {
     /** The Boolean flag indicating whether quota usage shall be part of the response. The default value is false (only limits returned). */
     reportUsage?: boolean;
   },
@@ -100,7 +100,7 @@ export type GetQuotasHttpError = {
  */
 export async function getQuota(
   id: string,
-  query: {
+  query?: {
     /** The Boolean flag indicating whether quota usage shall be part of the response. The default value is false (usage not included). */
     reportUsage?: boolean;
   },

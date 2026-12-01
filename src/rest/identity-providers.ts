@@ -604,7 +604,7 @@ export type DecryptingKey = {
  * @throws GetIdpsHttpError
  */
 export async function getIdps(
-  query: {
+  query?: {
     /** If provided, filters the results by the active field. */
     active?: boolean;
     /** The number of IdP entries to retrieve. */

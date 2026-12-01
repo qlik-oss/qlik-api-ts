@@ -1622,7 +1622,7 @@ export type GetAppDataMetadataHttpError = {
  */
 export async function exportApp(
   appId: string,
-  query: {
+  query?: {
     /** The flag indicating if only object contents should be exported. */
     NoData?: boolean;
   },
@@ -1862,7 +1862,7 @@ export type UploadAppMediaHttpError = {
 export async function getAppMediaList(
   appId: string,
   path: string,
-  query: {
+  query?: {
     /** Optional. List output can include files and folders in different ways:
      * * Not recursive, default if show option is not supplied or incorrectly specified, results in output with files and empty directories for the path specified only.
      * * Recursive(r), use ?show=r or ?show=recursive, results in a recursive output with files, all empty folders are excluded.
@@ -2224,7 +2224,7 @@ export type GetAppReloadLogHttpError = {
 export async function getAppReloadMetadata(
   appId: string,
   reloadId: string,
-  query: {
+  query?: {
     /** Include metadata for reloads ran with SkipStore flag set to true. Default: false. */
     includeSkipStoreReloads?: boolean;
     /** Maximum number of records to return from this request. The default value is 100. */
@@ -2431,7 +2431,7 @@ export type DeleteAppReportFilterHttpError = {
 export async function getAppReportFilterWithQuery(
   appId: string,
   id: string,
-  query: {
+  query?: {
     /** Load type expressing the kind of request, eg. interactive for report requests from the Web UI, batch for scheduled report generation. */
     loadType?: "interactive" | "batch";
   },
@@ -2536,7 +2536,7 @@ export type PatchAppReportFilterHttpError = {
  */
 export async function getAppScriptHistory(
   appId: string,
-  query: {
+  query?: {
     /** A scim filter expression defining which script versions should be retrieved. Filterable fields are:
      * * ScriptId
      * * ModifiedTime

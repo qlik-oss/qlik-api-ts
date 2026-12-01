@@ -129,7 +129,7 @@ export type UpdateTemplateRequest = {
  * @throws GetReportTemplatesHttpError
  */
 export async function getReportTemplates(
-  query: {
+  query?: {
     /** If present, restrict the number of returned items to this value. */
     limit?: number;
     /** Template name to search and filter for. Case-insensitive open search with wildcards both as prefix and suffix. */

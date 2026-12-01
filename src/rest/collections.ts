@@ -300,7 +300,7 @@ export type Meta = {
  * @throws GetCollectionsHttpError
  */
 export async function getCollections(
-  query: {
+  query?: {
     /** The case-sensitive string used to search for a resource by creatorId. */
     creatorId?: string;
     /** The collection's unique identifier. */
@@ -545,7 +545,7 @@ export type UpdateCollectionHttpError = {
  */
 export async function getCollectionItems(
   collectionId: string,
-  query: {
+  query?: {
     /** The maximum number of resources to return for a request. The limit must be an integer between 1 and 100 (inclusive). */
     limit?: number;
     /** The case-insensitive string used to search for a resource by name. */
