@@ -532,7 +532,7 @@ export type CreateUserHttpError = {
  * @throws CountUsersHttpError
  */
 export async function countUsers(
-  query: Record<string, unknown>,
+  query?: Record<string, unknown>,
   options?: ApiCallOptions,
 ): Promise<CountUsersHttpResponse> {
   return invokeFetch("users", {

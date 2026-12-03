@@ -8,6 +8,7 @@ import { requestRedirect } from "../../page-redirect-request-listeners";
 import {
   clearStoredOauthTokens,
   createStorageNamespace,
+  getRequestedScope,
   loadAndDeleteFromSessionStorage,
   loadCachedOauthTokens,
   loadOrAcquireAccessTokenOauth,
@@ -90,7 +91,7 @@ export async function createInteractiveLoginUrl(
   state: string,
   verifier: string,
 ): Promise<string> {
-  const { clientId, scope } = hostConfig;
+  const { clientId } = hostConfig;
   const locationUrl = toValidLocationUrl(hostConfig);
   const codeChallenge = await sha256(verifier);
 
@@ -98,7 +99,7 @@ export async function createInteractiveLoginUrl(
     response_type: "code",
     client_id: clientId || "",
     redirect_uri: redirectUri,
-    ...(scope ? { scope } : {}),
+    scope: getRequestedScope(hostConfig),
     state,
     code_challenge: codeChallenge,
     code_challenge_method: "S256",
@@ -140,7 +141,7 @@ async function exchangeCodeAndVerifierForAccessTokenData(
       redirect: "follow",
       body: JSON.stringify({
         grant_type: "authorization_code",
-        scope: hostConfig.scope, // undefined properties are dropped by JSON.stringify
+        scope: getRequestedScope(hostConfig),
         ...(code ? { code } : {}),
         redirect_uri: redirectUri || globalThis.location.href,
         ...(verifier ? { code_verifier: verifier } : {}),
@@ -169,14 +170,14 @@ async function exchangeCodeAndVerifierForAccessTokenData(
 function createBodyWithCredentialsEtc(
   clientId: string,
   clientSecret: string,
-  scope: string | undefined,
+  scope: string,
   subject: string | undefined,
   userId: string | undefined,
 ) {
   const commonProps = {
     client_id: clientId,
     client_secret: clientSecret,
-    ...(scope ? { scope } : {}),
+    scope,
   };
   if (subject) {
     return {
@@ -208,7 +209,7 @@ async function getOauthTokensWithCredentials(
   baseUrl: string,
   clientId: string,
   clientSecret: string,
-  scope?: string,
+  scope: string,
   subject?: string,
   userId?: string,
 ): Promise<OAuthData | undefined> {
@@ -301,7 +302,7 @@ async function getOAuthTokensForNode(hostConfig: HostConfig<"oauth2">): Promise<
       toValidLocationUrl(hostConfig),
       hostConfig.clientId,
       hostConfig.clientSecret,
-      hostConfig.scope,
+      getRequestedScope(hostConfig),
       hostConfig.subject,
       hostConfig.userId,
     );

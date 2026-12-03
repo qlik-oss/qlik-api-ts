@@ -17,19 +17,31 @@ function encodeNamespacePart(value: string): string {
 }
 
 /**
- * Builds the namespace of the OAuth storage keys from the client ID and the optional scope, subject and user ID, for
- * example `123_scope-users-20apps_subject-alice`. Each optional part is labelled and every value is encoded, so different
- * host configs never share a namespace, whatever their values. No scope, meaning all scopes of the oauth client, is an
- * absent segment. Keys only contain letters, digits, `_` and `-`, which any custom token storage can handle.
+ * The scope that is requested when the host config sets none. Without a scope, an access token gets the scopes of the
+ * oauth client, and for a new user that is an empty scope.
+ */
+const defaultOauthScope = "user_default";
+
+/** The space-separated oauth2 scopes to request for a host config. */
+export function getRequestedScope(hostConfig: HostConfig<"oauth2">): string {
+  return hostConfig.scope || defaultOauthScope;
+}
+
+/**
+ * Builds the namespace of the OAuth storage keys from the client ID, the requested scope and the optional subject and
+ * user ID, for example `123_scope-users-20apps_subject-alice`. Each part is labelled and every value is encoded, so
+ * different host configs never share a namespace, whatever their values. The scope is the one requested, so a host
+ * config without `scope` shares its namespace with one whose `scope` is `user_default`. Keys only contain letters,
+ * digits, `_` and `-`, which any custom token storage can handle.
  *
  * Only identifiers belong in this namespace, never credentials. Do not change the format: that would change the storage
  * keys and discard the tokens stored under them, and break logins that are in progress across a redirect.
  */
 export function createStorageNamespace(hostConfig: HostConfig<"oauth2">): string {
-  const { clientId, scope, subject, userId } = hostConfig;
+  const { clientId, subject, userId } = hostConfig;
   return [
     encodeNamespacePart(clientId),
-    ...(scope ? [`scope-${encodeNamespacePart(scope)}`] : []),
+    `scope-${encodeNamespacePart(getRequestedScope(hostConfig))}`,
     ...(subject ? [`subject-${encodeNamespacePart(subject)}`] : []),
     ...(userId ? [`userid-${encodeNamespacePart(userId)}`] : []),
   ].join("_");

@@ -4,6 +4,7 @@ import type { SecretStorage } from "#internal/global-types";
 import anonymousModule from "../anonymous";
 import oauthModule from "../oauth";
 import { handleOAuthCallback } from "../oauth/callback";
+import { isNode } from "#internal/utils/utils";
 import { getOAuthAccessToken, startFullPageLoginFlow } from "../oauth/oauth-utils";
 import {
   clearAllCachedTokens,
@@ -179,12 +180,12 @@ describe("oauth", () => {
     });
 
     const namespaceCases: [Partial<HostConfig<"oauth2">>, string][] = [
-      [{}, "123"],
+      [{}, "123_scope-user-5Fdefault"],
       [{ scope: "user_default" }, "123_scope-user-5Fdefault"],
       [{ scope: "users apps" }, "123_scope-users-20apps"],
-      [{ subject: "subject" }, "123_subject-subject"],
-      [{ userId: "user-id" }, "123_userid-user-2Did"],
-      [{ subject: "\u00E5\n" }, "123_subject--C3-A5-0A"],
+      [{ subject: "subject" }, "123_scope-user-5Fdefault_subject-subject"],
+      [{ userId: "user-id" }, "123_scope-user-5Fdefault_userid-user-2Did"],
+      [{ subject: "\u00E5\n" }, "123_scope-user-5Fdefault_subject--C3-A5-0A"],
       [{ scope: "custom", subject: "subject", userId: "user-id" }, "123_scope-custom_subject-subject_userid-user-2Did"],
     ];
 
@@ -251,8 +252,8 @@ describe("oauth", () => {
         expect(localStorage.length).toBe(accessTokenStorage === "local" ? 2 : 0);
         expect(sessionStorage.length).toBe(accessTokenStorage === "session" ? 2 : 0);
         if (storage) {
-          expect(storage.getItem("qlik-qmfe-api-123-access-token")).toBe(tokens.accessToken);
-          expect(storage.getItem("qlik-qmfe-api-123-refresh-token")).toBe(tokens.refreshToken);
+          expect(storage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-access-token")).toBe(tokens.accessToken);
+          expect(storage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-refresh-token")).toBe(tokens.refreshToken);
         }
 
         clearAllCachedTokens();
@@ -282,8 +283,14 @@ describe("oauth", () => {
       const acquireTokens = vi.fn(async () => tokens);
 
       expect(await loadOrAcquireAccessTokenOauth(hostConfig, acquireTokens)).toEqual(tokens);
-      expect(storage.store).toHaveBeenCalledWith("qlik-qmfe-api-123-access-token", tokens.accessToken);
-      expect(storage.store).toHaveBeenCalledWith("qlik-qmfe-api-123-refresh-token", tokens.refreshToken);
+      expect(storage.store).toHaveBeenCalledWith(
+        "qlik-qmfe-api-123_scope-user-5Fdefault-access-token",
+        tokens.accessToken,
+      );
+      expect(storage.store).toHaveBeenCalledWith(
+        "qlik-qmfe-api-123_scope-user-5Fdefault-refresh-token",
+        tokens.refreshToken,
+      );
       clearAllCachedTokens();
       expect(await loadOrAcquireAccessTokenOauth(hostConfig, acquireTokens)).toEqual(tokens);
       expect(acquireTokens).toHaveBeenCalledTimes(1);
@@ -308,14 +315,14 @@ describe("oauth", () => {
 
         const loginUrl = new URL(replace.mock.calls[0][0]);
         const state = loginUrl.searchParams.get("state");
-        const verifier = sessionStorage.getItem("qlik-qmfe-api-123-verifier");
+        const verifier = sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-verifier");
         expect(loginUrl.origin).toBe("https://somewhere.com");
         expect(loginUrl.searchParams.get("redirect_uri")).toBe(redirectUri);
         expect(loginUrl.searchParams.get("code_challenge_method")).toBe("S256");
         expect(verifier).toHaveLength(128);
         expect(state).toHaveLength(43);
-        expect(sessionStorage.getItem("qlik-qmfe-api--client-in-progress")).toBe("123");
-        expect(sessionStorage.getItem("qlik-qmfe-api-123-state")).toBe(state);
+        expect(sessionStorage.getItem("qlik-qmfe-api--client-in-progress")).toBe("123_scope-user-5Fdefault");
+        expect(sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-state")).toBe(state);
         expect(localStorage.length).toBe(0);
 
         const callbackQuery = `?code=test-code&state=${matchingState ? state : "wrong-state"}`;
@@ -323,16 +330,16 @@ describe("oauth", () => {
         handleOAuthCallback();
 
         expect(sessionStorage.getItem("qlik-qmfe-api--client-in-progress")).toBeNull();
-        expect(sessionStorage.getItem("qlik-qmfe-api-123-state")).toBeNull();
+        expect(sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-state")).toBeNull();
         if (!matchingState) {
-          expect(sessionStorage.getItem("qlik-qmfe-api-123-code")).toBeNull();
+          expect(sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-code")).toBeNull();
           expect(replace).toHaveBeenCalledTimes(1);
           expect(fetchMock).not.toHaveBeenCalled();
           return;
         }
 
         expect(replace).toHaveBeenLastCalledWith(returnUrl);
-        expect(sessionStorage.getItem("qlik-qmfe-api-123-code")).toBe("test-code");
+        expect(sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-code")).toBe("test-code");
         vi.stubGlobal("location", { href: returnUrl, search: "", replace });
         fetchMock.mockResponseOnce(JSON.stringify({ access_token: "test-access-token" }));
 
@@ -344,19 +351,19 @@ describe("oauth", () => {
         }
         expect(JSON.parse(options.body)).toMatchObject({
           grant_type: "authorization_code",
+          scope: "user_default",
           client_id: "123",
           code: "test-code",
           code_verifier: verifier,
           redirect_uri: redirectUri,
         });
-        expect(JSON.parse(options.body)).not.toHaveProperty("scope");
         expect(localStorage.length).toBe(0);
         expect(sessionStorage.length).toBe(0);
       },
     );
 
     it.for([
-      [undefined, null],
+      [undefined, "user_default"],
       ["users apps", "users apps"],
     ] as const)("should request scope %s as %s in the login url", async ([scope, expectedScope], { expect }) => {
       const replace = vi.fn();
@@ -367,12 +374,43 @@ describe("oauth", () => {
       expect(new URL(replace.mock.calls[0][0]).searchParams.get("scope")).toBe(expectedScope);
     });
 
+    it.for([
+      [{}, "user_default"],
+      [{ scope: "users apps" }, "users apps"],
+      [{ subject: "subject" }, "user_default"],
+    ] as const)(
+      "should request %j with the scope %s using client credentials",
+      async ([config, expectedScope], { expect }) => {
+        vi.mocked(isNode).mockReturnValue(true);
+        try {
+          fetchMock.mockResponseOnce(JSON.stringify({ access_token: "credentials-access-token" }));
+
+          const accessToken = await getOAuthAccessToken({
+            host: "somewhere.com",
+            clientId: "123",
+            clientSecret: "secret",
+            ...config,
+          });
+
+          expect(accessToken).toBe("credentials-access-token");
+          const [url, options] = fetchMock.mock.calls[0];
+          expect(url).toBe("https://somewhere.com/oauth/token");
+          if (typeof options?.body !== "string") {
+            throw new Error("Expected a JSON string request body");
+          }
+          expect(JSON.parse(options.body).scope).toBe(expectedScope);
+        } finally {
+          vi.mocked(isNode).mockReturnValue(false);
+        }
+      },
+    );
+
     it("should redirect each concurrent login with the state it stored", async ({ expect }) => {
       const redirects: { urlState: string | null; storedState: string | null }[] = [];
       const replace = vi.fn((url: string) => {
         redirects.push({
           urlState: new URL(url).searchParams.get("state"),
-          storedState: sessionStorage.getItem("qlik-qmfe-api-123-state"),
+          storedState: sessionStorage.getItem("qlik-qmfe-api-123_scope-user-5Fdefault-state"),
         });
       });
       vi.stubGlobal("location", { href: "https://app.example/app", search: "", replace });

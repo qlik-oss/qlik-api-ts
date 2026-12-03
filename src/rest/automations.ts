@@ -526,7 +526,7 @@ export type DeleteAutomationHttpError = {
  */
 export async function getAutomationWithQuery(
   id: string,
-  query: Record<string, unknown>,
+  query?: Record<string, unknown>,
   options?: ApiCallOptions,
 ): Promise<GetAutomationWithQueryHttpResponse> {
   return invokeFetch("automations", {
@@ -936,7 +936,7 @@ export type QueueAutomationRunHttpError = {
 export async function getAutomationRunWithQuery(
   id: string,
   runId: string,
-  query: Record<string, unknown>,
+  query?: Record<string, unknown>,
   options?: ApiCallOptions,
 ): Promise<GetAutomationRunWithQueryHttpResponse> {
   return invokeFetch("automations", {

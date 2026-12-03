@@ -1,5 +1,27 @@
 # @qlik/api
 
+## 2.30.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
+- Update from the latest API specs
+
+### Patch Changes
+
+- OAuth2 requests the `user_default` scope again when `scope` is not set. Without it, new users got an access token with an empty scope. Set `scope` to a space-separated list, for example `"users apps"`, to request other scopes.
+
+  A host config without `scope` now stores its tokens with `accessTokenStorage` under the same keys as one with `scope: "user_default"`, for example `qlik-qmfe-api-abc_scope-user-5Fdefault-access-token` instead of `qlik-qmfe-api-abc-access-token` for `clientId: "abc"`. The same applies to `-refresh-token` keys. Keys of host configs that set `scope` do not change.
+
+  After upgrading, for host configs without `scope`:
+
+  - Tokens stored by earlier versions are not read, so users sign in once more and get a token with the `user_default` scope.
+  - The old entries are not removed, and `logout` does not clear them. To remove them, delete `qlik-qmfe-api-<clientId>-access-token` and `qlik-qmfe-api-<clientId>-refresh-token`, with `subject` and `userId` segments if the host config has them.
+  - A full-page login that is in progress during the upgrade starts over.
+
+- Operations whose query has no declared parameters can now be called without a query argument.
+
 ## 2.29.1
 
 ### Patch Changes

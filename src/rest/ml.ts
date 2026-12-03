@@ -430,6 +430,19 @@ export type BatchPredictionWriteback = {
   spaceId: string;
 };
 
+/**
+ * Bias evaluation results for the sensitive features selected on an experiment version.
+ */
+export type BiasEvaluation = {
+  metricToDisplay?: Record<string, string>;
+  /** Per-feature bias metrics. The structure depends on the metric. */
+  metrics?: unknown;
+  selectedSensitiveFeatures?: string[];
+  /** Threshold configuration keyed by metric. */
+  threshold?: unknown;
+  thresholdRecommendations?: Record<string, string>;
+};
+
 export type BinaryImbalanceSampling = {
   sampleClass?: string;
   sampleDirection?: "up" | "down";
@@ -1000,6 +1013,8 @@ export type ExperimentVersion = {
   createdAt: CreatedAt;
   /** ID of owner/user for this entity */
   createdByUserId: OwnerId;
+  /** Bias evaluation results for the sensitive features selected on an experiment version. */
+  dataBias?: BiasEvaluation;
   /** The Qlik catalog dataset ID */
   dataSetId: DataSetId;
   /** Whether this is a new or other dataset */
@@ -1362,6 +1377,8 @@ export type Model = {
   id?: EntityId;
   /** Model metrics based on the type of model */
   metrics?: ModelMetrics;
+  /** Bias evaluation results for the sensitive features selected on an experiment version. */
+  modelBias?: BiasEvaluation;
   /** Model state. These are the state of the model in relation to
    * deployments. */
   modelState?: ModelState;

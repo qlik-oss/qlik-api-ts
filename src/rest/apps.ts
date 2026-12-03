@@ -1585,6 +1585,7 @@ export type GetAppDataLineageHttpError = {
 /**
  * Retrieves the data model and reload statistics metadata of an app.
  * An empty metadata structure is returned if the metadata is not available in the app.
+ * For an app with section access, reload access to the app is required.
  *
  * @param appId Identifier of the app.
  * @throws GetAppDataMetadataHttpError
@@ -2853,6 +2854,7 @@ export type AppsAPI = {
   /**
    * Retrieves the data model and reload statistics metadata of an app.
    * An empty metadata structure is returned if the metadata is not available in the app.
+   * For an app with section access, reload access to the app is required.
    *
    * @param appId Identifier of the app.
    * @throws GetAppDataMetadataHttpError

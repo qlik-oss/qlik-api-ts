@@ -34,7 +34,7 @@ export type AssignTypeListRequest = {
   datasetId: DatasetIdType;
   /** Policy applied to an empty (null/blank) cell when computing a field's combined quality. */
   emptyValidity?: EmptyValidity;
-  /** List of fields to update with their assigned types. */
+  /** List of fields to update with a type, an emptyValidity policy, or both. May be empty for a dataset-only update. */
   fields: AssignTypeRequest[];
 };
 
@@ -652,6 +652,14 @@ export type FilterDataQualitiesFieldQualitiesHttpError = {
  * fields and properties included in the request are modified; anything not included keeps its
  * current value unchanged.
  *
+ * Permissions depend on the properties supplied in the request. Assigning a type requires
+ * `dataquality:update`. Setting `emptyValidity` at dataset level or on any field requires
+ * `dataquality:configure`, including when setting EMPTY or supplying the current value again.
+ * Requests that only set `emptyValidity` do not require `dataquality:update`. Requests that assign
+ * types and set `emptyValidity` require both permissions. Dataset read access is required in all
+ * cases. An empty request with no types or policies retains the `dataquality:update` requirement.
+ * If any required permission is missing, the entire request is rejected without applying any changes.
+ *
  * @param body an object with the body content
  * @throws PutDataQualitiesFieldsStructuresHttpError
  */
@@ -858,6 +866,14 @@ export type DataQualitiesAPI = {
    * dataset, and/or sets the dataset-level default `emptyValidity`. This is a partial update: only the
    * fields and properties included in the request are modified; anything not included keeps its
    * current value unchanged.
+   *
+   * Permissions depend on the properties supplied in the request. Assigning a type requires
+   * `dataquality:update`. Setting `emptyValidity` at dataset level or on any field requires
+   * `dataquality:configure`, including when setting EMPTY or supplying the current value again.
+   * Requests that only set `emptyValidity` do not require `dataquality:update`. Requests that assign
+   * types and set `emptyValidity` require both permissions. Dataset read access is required in all
+   * cases. An empty request with no types or policies retains the `dataquality:update` requirement.
+   * If any required permission is missing, the entire request is rejected without applying any changes.
    *
    * @param body an object with the body content
    * @throws PutDataQualitiesFieldsStructuresHttpError

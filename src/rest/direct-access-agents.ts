@@ -830,7 +830,7 @@ export type PutDirectAccessAgentConnectorsOdbcConnectorFilesCustomDataTypeMappin
 export async function getDirectAccessAgentConnectorFiles(
   agentId: string,
   connectorType: string,
-  query: Record<string, unknown>,
+  query?: Record<string, unknown>,
   options?: ApiCallOptions,
 ): Promise<GetDirectAccessAgentConnectorFilesHttpResponse> {
   return invokeFetch("direct-access-agents", {
