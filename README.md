@@ -9,6 +9,7 @@ This package provides a JavaScript API for interacting with Qlik Sense REST APIs
 
 - [Getting Started](#getting-started)
 - [Module Structure](#module-structure)
+- [CommonJS](#commonjs)
 - [REST API](./docs/rest.md)
 - [QIX API](./docs/qix.md)
 - [Features](./docs/features.md)
@@ -60,6 +61,19 @@ qlikApi.subModuleB;
 ```
 
 The modules that can be imported from `@qlik/api` are the rest entities, the `qix` sub module and an `auth` module. All described below.
+
+### CommonJS
+
+`@qlik/api` is published as ES modules only, and CommonJS code loads it with `require()`. Node.js supports `require()` of ES modules from version 20.19 and 22.12, so no dual build or dynamic `import()` workaround is needed:
+
+```js
+const { default: qlikApi, qix } = require("@qlik/api");
+const { getSpaces } = require("@qlik/api/spaces");
+```
+
+TypeScript projects that compile to CommonJS, such as NestJS projects, can keep their `import` statements. Use `"module": "commonjs"`, or `"module": "nodenext"` with TypeScript 5.8 or later, in `tsconfig.json`; with `"module": "node16"` TypeScript reports an error (TS1479) for importing an ES module into a CommonJS file.
+
+Tools that run code with their own module loader instead of Node's, such as Jest, may not support `require()` of ES modules. Run such tools with ES module support enabled.
 
 ## REST API
 

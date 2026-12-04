@@ -26,7 +26,7 @@ export * as trustScores from "./data-governance/trust-scores";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type DataGovernanceAPI = {};
 
 /**

@@ -24,7 +24,7 @@ export * as webhooks from "./core/webhooks";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type CoreAPI = {};
 
 /**

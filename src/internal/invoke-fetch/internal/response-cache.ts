@@ -127,7 +127,7 @@ export function updateCache(
   const responsePromiseWithCacheClearing = responsePromise.catch((error: unknown) => {
     // The precise task of this function is to delete an entry from the cache below
     delete cacheNamespace[cacheKey];
-    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught unknown error
+    // oxlint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught unknown error
     return Promise.reject(error);
   });
   cacheNamespace[cacheKey] = {
@@ -245,7 +245,7 @@ export function clearRelatedCacheEntries(cache: Record<string, CacheEntry>, cach
       cleanUrl.startsWith(modifyingUrl)
     ) {
       // the purpose of this function is precisely to delete things from the input
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       delete cache[existingCacheKey];
     }
   }
@@ -287,7 +287,7 @@ function clone(value: unknown): unknown {
   // Note: The strange value.toString condition is needed in testing where
   // for some reason a new Blob() isn't an instance of Blob. ¯\_(ツ)_/¯
 
-  // eslint-disable-next-line @typescript-eslint/no-base-to-string -- intentional: detecting test-environment fake Blob
+  // oxlint-disable-next-line @typescript-eslint/no-base-to-string -- intentional: detecting test-environment fake Blob
   if (value && (value instanceof Blob || (value instanceof Object && value.toString() === "[object Blob]"))) {
     return value;
   }

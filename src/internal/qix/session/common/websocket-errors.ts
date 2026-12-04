@@ -80,9 +80,9 @@ export const closeCodeMessages: Record<number, string> = {
 const uknownCloseErrorMessage = "websocket closed for unknown reason";
 
 /** Returns a human readable error message for the supplied close code */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 export function getHumanReadableSocketClosedErrorMessage(err: any, { appId, hostConfig }: OpenSessionProps) {
-  /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access */
+  /* oxlint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access */
   const closeCode: number | undefined = err?.original?.code || err?.code;
   const reason: string | undefined = err?.original?.reason || err?.reason;
 

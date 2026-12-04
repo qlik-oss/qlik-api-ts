@@ -52,7 +52,7 @@ export function unregisterHostConfig(name: string) {
  * Returns an access token using the supplied host config. Typically used on the backend to supply the access token to the frontend
  */
 export async function getAccessToken({ hostConfig }: { hostConfig?: HostConfig }): Promise<string> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+  // oxlint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
   return getAuthRuntimeModule(hostConfig).then((impl) => (impl as any).getAccessToken({ hostConfig }));
 }
 
@@ -65,7 +65,7 @@ export async function getWebResourceAuthParams({
 }: {
   hostConfig?: HostConfig;
 }): Promise<WebResourceAuthParams> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+  // oxlint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
   return getAuthRuntimeModule(hostConfig).then((impl) => (impl as any).getWebResourceAuthParams({ hostConfig }));
 }
 

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/naming-convention */
+/* oxlint-disable @typescript-eslint/naming-convention */
 import type { CacheEntry } from "#internal/invoke-fetch/invoke-fetch-types";
 import type { ProductInfo } from "./platform/platform-types";
 

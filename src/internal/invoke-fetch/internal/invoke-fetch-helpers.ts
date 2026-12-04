@@ -97,7 +97,7 @@ function tryDecodeURIComponent(val: unknown, devMode?: boolean) {
     if (pattern.test(val)) {
       const decoded = decodeURIComponent(val);
       if (decoded !== val && devMode) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.warn("[Qlik] Usage of pre-encoded query parameters is strongly discouraged.");
       }
       return decoded;
@@ -153,9 +153,9 @@ export function clearCacheOnError<T extends InvokeFetchResponse>(
 ): Promise<InvokeFetchResponse> {
   return value.catch((error: unknown) => {
     // The precise task if this function is to delete an entry from the cache below
-    // eslint-disable-next-line no-param-reassign
+    // oxlint-disable-next-line no-param-reassign
     delete cacheEntry[cacheKey];
-    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught error of unknown type
+    // oxlint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught error of unknown type
     return Promise.reject(error);
   });
 }
@@ -181,7 +181,7 @@ export function interceptAndStopOn401<T extends InvokeFetchResponse>(
           action();
         } else {
           // Just forward the error
-          // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught error of unknown type
+          // oxlint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught error of unknown type
           reject(error);
         }
       });

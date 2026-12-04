@@ -72,10 +72,10 @@ export function invalidatePendingOauthTokenAcquisitions() {
 }
 
 exposeInternalApiOnWindow("clearAllAccessTokens", () => {
-  // eslint-disable-next-line no-console
+  // oxlint-disable-next-line no-console
   console.log("Clearing tokens", cachedTokens);
   Object.keys(cachedTokens).forEach((key) => {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.log("Clearing access tokens for", key);
     deleteFromLocalStorage(key, ["access-token", "refresh-token"]);
     deleteFromSessionStorage(key, ["access-token", "refresh-token"]);
@@ -126,16 +126,16 @@ export function loadAndDeleteFromSessionStorage(topic: string, name: string): st
 /**
  * Returns true if the provided storage object implements the SecretStorage interface, false otherwise.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 function isCustomSecretStorage(storage: any): storage is SecretStorage {
   return (
     typeof storage === "object" &&
     storage !== null &&
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
     typeof storage.store === "function" &&
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
     typeof storage.get === "function" &&
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
     typeof storage.delete === "function"
   );
 }

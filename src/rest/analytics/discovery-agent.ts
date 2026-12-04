@@ -18,7 +18,7 @@ export * as adaptiveCards from "./discovery-agent/adaptive-cards";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type DiscoveryAgentAPI = {};
 
 /**

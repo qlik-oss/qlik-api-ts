@@ -25,7 +25,7 @@ export function extractResult(request: { method: string; outKey: string | number
   if (request.method === "CreateSessionApp" || request.method === "CreateSessionAppFromApp") {
     // this method returns multiple out params that we need
     // to normalize before processing the response further:
-    // eslint-disable-next-line no-param-reassign
+    // oxlint-disable-next-line no-param-reassign
     (resultObject.qReturn as JsonObject).qGenericId =
       resultObject.qSessionAppId || (resultObject.qReturn as JsonObject).qGenericId;
   } else if (
@@ -36,7 +36,7 @@ export function extractResult(request: { method: string; outKey: string | number
     // this method returns a qReturn value when it should only return
     // meta.outKey: GetInteract
     // qId: StoreTempSelectionState
-    // eslint-disable-next-line no-param-reassign
+    // oxlint-disable-next-line no-param-reassign
     delete resultObject.qReturn;
   }
 
@@ -61,13 +61,13 @@ export function shouldRetry(error: unknown) {
     //     error.code === enums.LocalizedErrorCode.LOCERR_GENERIC_ABORTED &&
     //     retryRegexpFilter.test(request.method)
     //   ) {
-    //     // eslint-disable-next-line no-param-reassign
+    //     // oxlint-disable-next-line no-param-reassign
     //     error.isHandled = true;
     //     return request.retry();
     //   }
 
     //   if (error.code === schema.enums.LocalizedErrorCode.LOCERR_HC_MODAL_OBJECT_ERROR) {
-    //     // eslint-disable-next-line no-param-reassign
+    //     // oxlint-disable-next-line no-param-reassign
     //     error.isHandled = true;
 
     //     // Application is in modal state, abort modal and try rpc call again

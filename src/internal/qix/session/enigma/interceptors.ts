@@ -66,7 +66,7 @@ export const retryAbortedErrorResponseInterceptor = {
       error.code === enums.LocalizedErrorCode.LOCERR_GENERIC_ABORTED &&
       retryRegexpFilter.test(request.method)
     ) {
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       error.isHandled = true;
       return request.retry();
     }
@@ -78,7 +78,7 @@ export const retryAbortedErrorResponseInterceptor = {
 export const retryModalObjectError = {
   onRejected(session: any, request: any, error: any): any {
     if (error.code === schema.enums.LocalizedErrorCode.LOCERR_HC_MODAL_OBJECT_ERROR) {
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       error.isHandled = true;
 
       // Application is in modal state, abort modal and try rpc call again

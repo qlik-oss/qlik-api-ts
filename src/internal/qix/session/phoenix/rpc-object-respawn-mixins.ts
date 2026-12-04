@@ -35,7 +35,7 @@ const refetch1: Mixin = {
             );
             objectFoundInEngine = true;
           } catch (err) {
-            // eslint-disable-next-line no-console
+            // oxlint-disable-next-line no-console
             console.warn("Session object not found in reattached session", err);
             objectFoundInEngine = false;
           }
@@ -79,7 +79,7 @@ const refetch1: Mixin = {
             outKey: -1,
           });
         } catch (err) {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.warn("Could not reapply modal selection state", err);
         }
       }
@@ -140,7 +140,7 @@ const variableRespawnMixin: Mixin = {
             );
             objectFoundInEngine = true;
           } catch (err) {
-            // eslint-disable-next-line no-console
+            // oxlint-disable-next-line no-console
             console.warn("Session variable not found in reattached session", err);
             objectFoundInEngine = false;
           }

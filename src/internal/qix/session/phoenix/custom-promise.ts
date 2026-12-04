@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable @typescript-eslint/no-explicit-any */
 export function wrapInPromise<T>(value: T, CustomPromise: PromiseConstructor): T {
   if (isPromiseLike(value)) {
     return new CustomPromise((resolve, reject) => {

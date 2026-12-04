@@ -18,7 +18,7 @@ export * as tasks from "./scheduling/tasks";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type SchedulingAPI = {};
 
 /**

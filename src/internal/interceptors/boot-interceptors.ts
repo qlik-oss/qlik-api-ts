@@ -131,7 +131,7 @@ async function callCoreBootAndFillCache(hostConfig: HostConfig | undefined, seri
     const locationUrl = toValidLocationUrl(hostConfig);
     populateCacheFrom(bootResponse.data as Array<ResponseEntry>, coreBootPaths, serializedHostConfig, locationUrl);
   } catch (e) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error("Failed to bootstrap core-info:", e);
   }
 }

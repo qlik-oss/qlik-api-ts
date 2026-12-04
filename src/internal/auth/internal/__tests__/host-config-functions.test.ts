@@ -277,7 +277,7 @@ describe("host config functions", () => {
 
       it("using oauth2 with functions", () => {
         const funcAuthFailed = (props: { message: string }) => {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.log("test", props.message);
         };
 
@@ -385,7 +385,7 @@ describe("host config functions", () => {
 
     it("should serialize host configs with the same function as properties", () => {
       const funcAuthFailed = (props: { message: string }) => {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.log("test", props.message);
       };
 
@@ -416,7 +416,7 @@ describe("host config functions", () => {
         host: "https://example.com",
         clientId: "client-id",
         onAuthFailed: (props: { message: string }) => {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.log("test", props.message);
         },
       };
@@ -425,7 +425,7 @@ describe("host config functions", () => {
         host: "https://example.com",
         clientId: "client-id",
         onAuthFailed: (props: { message: string }) => {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.log("test", props.message);
         },
       };

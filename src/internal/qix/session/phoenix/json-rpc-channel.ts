@@ -77,29 +77,29 @@ export async function createJsonRpcChannel(
 
   const socket = await createQixWebSocket(props, {
     onMessage: (event) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
       const data = JSON.parse(event.data);
 
       //REIMPLEMENT this.emit("traffic", "received", data, resolver.handle);
 
       if (isInvocationResponse(data)) {
         // REIMPLEMENT this.emit("message", data);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
         const pendingInvocation = pendingInvocations[data.id];
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
         listener.onMessage(data, pendingInvocation?.handle);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
         pendingInvocation?.resolve(data);
       } else {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
         listener.onMessage(data, undefined);
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (data.method === "OnConnected") {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access
           resolveConnectionInfo(data.params?.qSessionState);
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
         } else if (data.method === "OnAuthenticationInformation") {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
           if (data.mustAuthenticate) {
             // This is a special case for windows where we do not wait for the promise to resolve
             void handleAuthenticationError({
@@ -111,7 +111,7 @@ export async function createJsonRpcChannel(
               socket.close();
             });
           } else {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
             resolveAuthenticationInfo(data);
           }
         }
@@ -182,8 +182,8 @@ export async function createJsonRpcChannel(
     },
   };
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 function isInvocationResponse(data: any) {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access
   return data.id;
 }

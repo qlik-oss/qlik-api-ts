@@ -54,7 +54,7 @@ export function emitFatalAuthError(hostConfig: HostConfig, normalizedError: Fata
       someOneIsListening = true;
       listener(normalizedError);
     } catch (listenerError) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn("Error in auth error listener", listenerError);
     }
   }
@@ -64,13 +64,13 @@ export function emitFatalAuthError(hostConfig: HostConfig, normalizedError: Fata
       someOneIsListening = true;
       hostConfig.onAuthFailed(normalizedError);
     } catch (callbackError) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn("Error in onAuthFailed callback", callbackError);
     }
   }
 
   if (!someOneIsListening) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(normalizedError.message);
   }
 }

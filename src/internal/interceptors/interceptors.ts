@@ -9,7 +9,7 @@ import type { InvokeFetchProperties, InvokeFetchResponse } from "#public/invoke-
 import { isBrowser } from "#internal/utils/utils";
 import { coreBootInterceptor } from "./boot-interceptors";
 
-let GLOBAL_INTERCEPTORS: InterceptorsAPI; // eslint-disable-line prefer-const
+let GLOBAL_INTERCEPTORS: InterceptorsAPI; // oxlint-disable-line prefer-const
 
 /**
  * The RestInterceptor type is a function that can be used to intercept requests and responses
@@ -94,7 +94,7 @@ const sanitizeFlagOverrides = (overrides: Record<string, boolean>): Record<strin
     }
   }
   if (dropped.length > 0) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(
       `qmfe-api: dropping ${dropped.length} feature flag override(s) with non-printable-ASCII keys or non-boolean values before forwarding to ui-config: ${JSON.stringify(dropped)}`,
     );
@@ -143,7 +143,7 @@ export async function encodeFlagOverridesHeaderValue(overrides: Record<string, b
       // no compression available, but the plain JSON still fits the header budget
       return json;
     }
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(
       `qmfe-api: feature flag overrides are ${json.length} chars, exceeding the header budget, and CompressionStream is unavailable - not forwarding overrides to ui-config`,
     );
@@ -155,12 +155,12 @@ export async function encodeFlagOverridesHeaderValue(overrides: Record<string, b
   } catch (error) {
     // The interceptor chain has no error handling, so a throw here would fail
     // the whole ui-config request - degrade to server-default flags instead.
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn("qmfe-api: failed to compress feature flag overrides - not forwarding overrides to ui-config", error);
     return null;
   }
   if (encoded.length > FLAG_OVERRIDES_ENCODED_MAX_CHARS) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(
       `qmfe-api: feature flag overrides are ${encoded.length} chars even after compression, exceeding the header budget - not forwarding overrides to ui-config`,
     );
@@ -189,7 +189,7 @@ export function addDefaultInterceptors() {
       const urlFeatures: Record<string, boolean> = features.reduce<Record<string, boolean>>((map, obj) => {
         const value = !obj.startsWith("!");
         const key = value ? obj : obj.substring(1);
-        // eslint-disable-next-line no-param-reassign
+        // oxlint-disable-next-line no-param-reassign
         map[key] = value;
 
         return map;

@@ -16,7 +16,7 @@ export async function createPhoenixConnectionEntrypoint(
   openProps: OpenAppSessionProps,
   connectionwOwner: PhoenixConnectionOwner,
 ): Promise<PhoenixConnection> {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
   objectFactory = objectFactory || createRpcObjectFactory(schema, mixins);
   return createPhoenixConnection(openProps, objectFactory, connectionwOwner);
 }

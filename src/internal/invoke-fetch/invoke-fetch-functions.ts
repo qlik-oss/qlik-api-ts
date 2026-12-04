@@ -52,7 +52,7 @@ async function invokeFetchIntercepted<T extends InvokeFetchResponse>(
 
   // Check if noauth auth type is configured
   if (hostConfig.authType === "noauth") {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.info("API call blocked: noauth auth module is configured, no API calls should be made");
     // Return a response indicating the call was blocked
     return {

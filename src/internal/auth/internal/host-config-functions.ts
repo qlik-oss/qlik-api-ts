@@ -106,7 +106,7 @@ export function registerHostConfig(name: string, hostConfig: HostConfig): void {
 
   // Check if the host config is already registered
   if (registeredHostConfigs.has(name)) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(`registerHostConfig: Host config with name "${name}" is already registered. Overwriting.`);
   }
   registeredHostConfigs.set(name, hostConfig);
@@ -120,7 +120,7 @@ export function unregisterHostConfig(name: string): void {
   if (registeredHostConfigs.has(name)) {
     registeredHostConfigs.delete(name);
   } else {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(`unregisterHostConfig: Host config with name "${name}" not found.`);
   }
 }

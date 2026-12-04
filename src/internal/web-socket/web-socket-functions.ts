@@ -84,7 +84,7 @@ async function createWebSocketInternal(webSocketProps: WebSocketProperties): Pro
   } else {
     socket = new WebSocket(url);
     exposeInternalApiOnWindow("closeLastWebSocket", (code: number) => {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.log("Closing websocket with code", code, socket);
       socket.close(code);
     });

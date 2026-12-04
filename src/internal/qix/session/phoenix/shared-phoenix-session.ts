@@ -77,7 +77,7 @@ export function createSharedPhoenixSession(
     };
     return sharedSession;
   } catch (err) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(err);
     throw err;
   }

@@ -88,7 +88,7 @@ export function requestRedirect(hostConfig: HostConfig): Promise<void> {
         try {
           startedListener();
         } catch (error) {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.warn(error);
         }
       }
@@ -102,7 +102,7 @@ export function requestRedirect(hostConfig: HostConfig): Promise<void> {
           proceed,
         });
       } catch (error) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.warn(error);
       }
     }

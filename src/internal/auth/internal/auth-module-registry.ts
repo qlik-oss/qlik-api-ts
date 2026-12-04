@@ -165,7 +165,7 @@ export async function resolveGloballyDefinedAuthModule<A extends AuthType = Auth
       return potentialAuthModule as AuthModule<A>;
     }
 
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error("Not a valid auth module", potentialAuthModule);
     throw new InvalidAuthTypeError(authType);
   }
@@ -210,7 +210,7 @@ function internalValidateHostConfig(
   });
   if (invalidKeys.length > 0) {
     // warn about these
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(`WARNING: unknown properties in host config; '${invalidKeys.join("', '")}'`);
   }
   return true;

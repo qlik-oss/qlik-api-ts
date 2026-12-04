@@ -50,7 +50,7 @@ export class PhoenixRpcObjectImpl extends EventEmitter<
   set global(newGlobal: Global) {
     // The data prep client sets this for some reason so don't throw error but warn if it happens to be a different object
     if (newGlobal !== this.#remoteObject.session.global) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn("Changing the global object on a qix object is not allowed");
     }
   }
@@ -84,10 +84,10 @@ export class PhoenixRpcObjectImpl extends EventEmitter<
    * @internal
    */
   // This is overriden in mixins but the signature needs to have a QixConnection as parameter
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // oxlint-disable-next-line @typescript-eslint/no-unused-vars
   async respawn(newConnection: QixConnection): Promise<void> {
     if (this.#remoteObject.type !== "Doc" && this.#remoteObject.type !== "Global") {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.error("No respawn mixin found for object ", this.#remoteObject.type, this.#remoteObject.genericType);
     }
   }
@@ -123,7 +123,7 @@ function addMemberForwarders(alterEgoWithMixins: PhoenixRpcObjectWithMixins, ori
           return (original as unknown as Record<string, unknown>)[key];
         },
         set(newValue) {
-          // eslint-disable-next-line no-param-reassign
+          // oxlint-disable-next-line no-param-reassign
           (original as unknown as Record<string, unknown>)[key] = newValue;
         },
         configurable: true,

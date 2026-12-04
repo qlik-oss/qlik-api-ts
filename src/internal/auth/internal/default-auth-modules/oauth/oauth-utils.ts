@@ -159,7 +159,7 @@ async function exchangeCodeAndVerifierForAccessTokenData(
       errors: data.errors,
     };
   } catch (err) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(err);
     // An error here means something is broken in the authentication process. Return a new promise
     // that never ever resolves. If we just throw the error it might cause an endless redirect loop

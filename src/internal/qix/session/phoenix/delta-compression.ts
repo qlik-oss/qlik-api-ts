@@ -44,6 +44,6 @@ export function unwrapDeltas(result: JsonObject, state: DeltaState, handle: numb
     newResult[outKey] = entry;
   });
   // return a cloned response object to avoid patched object references:
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+  // oxlint-disable-next-line @typescript-eslint/no-unsafe-return
   return JSON.parse(JSON.stringify(newResult));
 }

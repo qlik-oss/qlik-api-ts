@@ -30,10 +30,10 @@ export function createExternalSharedSession(
     clientsCount: () => clients.length,
     resume: async () => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+        // oxlint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
         await externalApp.then((doc) => (doc as any).session?.resume());
       } catch (err) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.warn(err);
       }
     },
@@ -48,9 +48,9 @@ export function createExternalSharedSession(
     }
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line @typescript-eslint/no-explicit-any
   void externalApp.then((app: any) => {
-    /* eslint-disable @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
+    /* oxlint-disable @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
     app.session.on("opened", (event: WebSocketEventPayloads["opened"]) => {
       const wsEvent: WebSocketEvent<"opened"> = {
         eventType: "opened",

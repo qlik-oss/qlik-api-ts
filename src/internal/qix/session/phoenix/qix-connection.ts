@@ -174,7 +174,7 @@ export async function createQixConnection(
     if (response.error) {
       const isCancelled = requestWasCanceled(websocketRequest.id);
       // Remove a few fields from the response object using spread syntax
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line @typescript-eslint/no-unused-vars
       const { jsonrpc, delta, id, ...errorResponse } = response;
       logResponse(handleOrObject, websocketRequest, errorResponse);
       throw new QixError(response.error, isCancelled);
@@ -201,7 +201,7 @@ export async function createQixConnection(
     const result = extractResult({ method: request.method, outKey: outKey || -1 }, resultObject) as R;
 
     // Remove a few fields from the response object using spread syntax
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // oxlint-disable-next-line @typescript-eslint/no-unused-vars
     const { jsonrpc, delta, id, ...sendResponse } = { ...response, result };
     logResponse(handleOrObject, websocketRequest, sendResponse);
     return result;

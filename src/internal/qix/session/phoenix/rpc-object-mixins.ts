@@ -1,4 +1,4 @@
-/* eslint-disable no-param-reassign */
+/* oxlint-disable no-param-reassign */
 import type { PhoenixRpcObject } from "./rpc-object";
 import respawnMixins from "./rpc-object-respawn-mixins";
 
@@ -27,12 +27,12 @@ export function applyMixins(classPrototype: Record<string, unknown>, mixinList: 
       if (typeof classPrototype[key] === "function" && typeof override[key] === "function") {
         const baseFn = classPrototype[key];
         classPrototype[key] = function wrappedFn(...args: unknown[]) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+          // oxlint-disable-next-line @typescript-eslint/no-unsafe-return
           return override[key].apply(this, [baseFn.bind(this), ...args]);
         };
       } else {
         throw new Error(
-          // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+          // oxlint-disable-next-line @typescript-eslint/restrict-template-expressions
           `Tring to override non-existing function in ${classPrototype.type}/${classPrototype.genericType}: ${key}`,
         );
       }
@@ -41,7 +41,7 @@ export function applyMixins(classPrototype: Record<string, unknown>, mixinList: 
       // handle overrides
       if (typeof classPrototype[key] === "function" && typeof extend[key] === "function") {
         throw new Error(
-          // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+          // oxlint-disable-next-line @typescript-eslint/restrict-template-expressions
           `Extend is not allowed. Function already exists in  ${classPrototype.type}/${classPrototype.genericType}: ${key}`,
         );
       } else {

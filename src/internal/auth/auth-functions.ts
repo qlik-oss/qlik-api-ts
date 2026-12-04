@@ -98,7 +98,7 @@ export async function isWindows(hostConfig: HostConfig | undefined): Promise<boo
   //@ts-expect-error ts(2339)
   if (typeof hostConfigToUse.forceIsWindows === "boolean") {
     //@ts-expect-error ts(2339)
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-return
     return hostConfigToUse.forceIsWindows;
   }
 
@@ -356,7 +356,7 @@ export async function logout({ hostConfig, endTenantSession = false }: LogoutOpt
     const authModule = await getAuthModule(resolved);
     await authModule.logout?.({ hostConfig: resolved });
   } catch (err) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn("Logout cleanup failed", err);
   } finally {
     const shouldRedirect = shouldNavigate && isBrowser();

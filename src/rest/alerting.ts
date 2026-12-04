@@ -18,7 +18,7 @@ export * as sharingTasks from "./alerting/sharing-tasks";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type AlertingAPI = {};
 
 /**

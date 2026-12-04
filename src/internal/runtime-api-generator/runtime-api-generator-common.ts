@@ -2,7 +2,7 @@
 /*                         This is not a public module                        */
 /* -------------------------------------------------------------------------- */
 
-/* eslint-disable no-param-reassign */
+/* oxlint-disable no-param-reassign */
 
 import type { HostConfig } from "#internal/auth/auth-types";
 import type { InterceptorsAPI } from "#internal/interceptors/interceptors";
@@ -116,7 +116,7 @@ export type ParsedMiniApiOperation = {
  */
 export type RuntimeApi = {
   //   clearCache: () => void;
-  /* eslint-disable  @typescript-eslint/no-explicit-any */
+  /* oxlint-disable  @typescript-eslint/no-explicit-any */
   [key: string]: ((...args: any[]) => unknown) | RuntimeApi;
 };
 /**
@@ -293,7 +293,7 @@ export function createClassicApiFn(
       } else {
         fullUseInstead = `${useInstead}.${operationName}`;
       }
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn(`${namespace}.${operationName} is deprecated, use ${fullUseInstead} instead`);
     }
     const optionsIncludingDefaultHostConfig = hostConfig

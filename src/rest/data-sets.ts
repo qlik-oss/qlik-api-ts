@@ -117,6 +117,8 @@ export type DataStoreInfo = {
 export type Error = {
   code?: string;
   detail?: string;
+  /** Optional free-form metadata associated with the error. */
+  meta?: unknown;
   status?: string;
   title?: string;
 };
@@ -124,8 +126,6 @@ export type Error = {
 export type ErrorCopy = {
   code?: string;
   detail?: string;
-  /** Optional free-form metadata associated with the error. */
-  meta?: unknown;
   status?: string;
   title?: string;
 };
@@ -348,7 +348,7 @@ export type DeleteDataSetsHttpResponse = {
 };
 
 export type DeleteDataSetsHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };
@@ -376,7 +376,7 @@ export type CreateDataSetHttpResponse = {
 };
 
 export type CreateDataSetHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };
@@ -412,7 +412,7 @@ export type GetDataSetHttpResponse = {
 };
 
 export type GetDataSetHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };
@@ -452,7 +452,7 @@ export type PatchDataSetHttpResponse = {
 };
 
 export type PatchDataSetHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };
@@ -492,7 +492,7 @@ export type UpdateDataSetHttpResponse = {
 };
 
 export type UpdateDataSetHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };
@@ -536,7 +536,7 @@ export type GetDataSetProfilesHttpResponse = {
 };
 
 export type GetDataSetProfilesHttpError = {
-  data: ErrorResponse;
+  data: ErrorResponseCopy;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
 };

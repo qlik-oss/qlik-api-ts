@@ -69,7 +69,7 @@ export function createAppHook(react: NativeReactHooks): UseAppHook {
 export function createScopedAppHook(react: NativeReactHooks, hostConfig: HostConfig | undefined): UseAppHook {
   return (appIdOrProps) => {
     const [app, setApp] = react.useState<Doc | undefined>(undefined);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-call
     react.useEffect(() => {
       const appSession = openAppSession(
         hostConfig === undefined

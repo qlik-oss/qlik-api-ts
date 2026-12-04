@@ -1,4 +1,4 @@
-/* eslint-disable no-await-in-loop */
+/* oxlint-disable no-await-in-loop */
 import type { Doc, DocAction, Global, OpenAppSessionProps, ProgressData, WebSocketEvent } from "../../qix-types";
 import type { ProgressMonitor } from "../common/progress-monitor";
 import { createInterestMonitor } from "./interest-monitor";
@@ -255,7 +255,7 @@ class PhoenixConnectionImpl {
     const result = this.#currentReincarnationPromise.then(async (lastReincarnation): Promise<Reincarnation> => {
       // This little looping bit is all about making sure that pararell calls to this function does not create multiple reincarnations.
       while (lastReincarnation?.next !== undefined) {
-        // eslint-disable-next-line no-param-reassign
+        // oxlint-disable-next-line no-param-reassign
         lastReincarnation = await lastReincarnation.next;
       }
       if (lastReincarnation && !lastReincarnation.connection.isClosed()) {
@@ -329,7 +329,7 @@ class PhoenixConnectionImpl {
             }
           } else {
             logEvent("Failed to open app", err);
-            // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught unknown error
+            // oxlint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- re-throwing caught unknown error
             reject(err);
           }
         }

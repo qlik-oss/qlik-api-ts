@@ -22,7 +22,7 @@ export * as automations from "./workflows/automations";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type WorkflowsAPI = {};
 
 /**

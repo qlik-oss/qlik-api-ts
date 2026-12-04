@@ -270,15 +270,15 @@ describe("product-info", () => {
   test("should extract host-specific product-info from QlikMain if available", async () => {
     const host = "https://clip.eu.qlik-stage.com";
     globalThis.window.QlikMain = {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line @typescript-eslint/no-unused-vars
       import: <T>(_id: string) => {
         return Promise.resolve({} as T);
       },
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line @typescript-eslint/no-unused-vars
       resourceNeedsCredentials: (_resourcesUrl: string) => {
         return false;
       },
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // oxlint-disable-next-line @typescript-eslint/no-unused-vars
       applyFeatureOverrides: (_featureFlags: Record<string, boolean>) => {
         return Promise.resolve();
       },

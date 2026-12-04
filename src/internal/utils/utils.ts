@@ -78,7 +78,7 @@ export function cleanFalsyValues<T>(obj: T): T | undefined {
     // Recursively clean each item in the array
     return obj
       .map((item) => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+        // oxlint-disable-next-line @typescript-eslint/no-unsafe-return
         return typeof item === "object" && item !== null ? cleanFalsyValues(item) : item;
       })
       .filter((item) => {
@@ -127,7 +127,7 @@ export function cleanFalsyValues<T>(obj: T): T | undefined {
         case "symbol":
         default:
           // this should not happen, but we handle it gracefully
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.warn(`Unexpected type for key "${key}": ${typeof value}`);
           cleaned[key] = value; // Keep the value as is
           break;

@@ -178,10 +178,10 @@ function handleDeprecationHeaders(url: string, response: InvokeFetchResponse, is
   }
   const message = parts.join(". ");
   if (isPublic) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.debug(message);
   } else {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.warn(message);
   }
 }
@@ -288,7 +288,7 @@ function encodeMultipartBody(unencodedBody: unknown): FormData {
   const form = new FormData();
   // Using "as object" because TSC doesn't understand negations.
   Object.entries(unencodedBody as object).forEach((entry) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    // oxlint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const [key, value] = entry;
     switch (typeof value) {
       case "boolean":
@@ -583,11 +583,11 @@ function addPagingFunctions(
       });
     };
     if (prevUrl) {
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       resp.prev = (prevOptions?: PageCallOptions) => fetchPage(prevUrl, prevOptions);
     }
     if (nextUrl) {
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       resp.next = (nextOptions?: PageCallOptions) => fetchPage(nextUrl, nextOptions);
     }
     return resp;

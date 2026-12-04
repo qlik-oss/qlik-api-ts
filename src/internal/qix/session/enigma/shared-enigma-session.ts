@@ -304,7 +304,7 @@ export function createSharedEnigmaSession(
             return Promise.reject(new Error("Doc could not be opened"));
           }
           // Sneak global into the doc...
-          // eslint-disable-next-line no-param-reassign
+          // oxlint-disable-next-line no-param-reassign
           (doc as any).global = global;
           return doc;
         });

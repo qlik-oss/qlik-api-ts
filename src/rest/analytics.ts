@@ -32,7 +32,7 @@ export * as reloads from "./analytics/reloads";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type AnalyticsAPI = {};
 
 /**

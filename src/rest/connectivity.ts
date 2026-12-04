@@ -24,7 +24,7 @@ export * as directAccessAgents from "./connectivity/direct-access-agents";
 /*                             Default export api                             */
 /* -------------------------------------------------------------------------- */
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+// oxlint-disable-next-line @typescript-eslint/no-empty-object-type
 export type ConnectivityAPI = {};
 
 /**

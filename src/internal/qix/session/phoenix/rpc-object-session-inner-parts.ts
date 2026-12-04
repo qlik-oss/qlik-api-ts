@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/class-methods-use-this */
-/* eslint-disable max-classes-per-file */
+/* oxlint-disable @typescript-eslint/class-methods-use-this */
+/* oxlint-disable max-classes-per-file */
 import { EventEmitter } from "./event-emitter";
 import type { PhoenixConnection } from "./phoenix-connection";
 import type { Json } from "./protocol-types";
@@ -57,7 +57,7 @@ export class RpcImpl extends EventEmitter<"closed" | "socket-error" | "traffic" 
   send(requestWithHandle: QixRequest & { handle: number }): Promise<Json | PhoenixRpcObject> {
     const object = { getHandle: () => requestWithHandle.handle };
     // Remove the handle part of the request using destructuring
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // oxlint-disable-next-line @typescript-eslint/no-unused-vars
     const { handle, ...request } = requestWithHandle;
     return this.#connection.invoke(object, request, () => {});
   }

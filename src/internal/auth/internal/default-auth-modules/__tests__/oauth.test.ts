@@ -31,9 +31,9 @@ describe("oauth", () => {
     fetchMock.resetMocks();
 
     fetchMock.doMock(async ({ url, method }) => {
-      // eslint-disable-next-line no-debugger
+      // oxlint-disable-next-line no-debugger
       debugger;
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.log("Unknown request", method, url);
 
       return Promise.resolve({

@@ -21,7 +21,7 @@ export async function invokeXHR(
   // Headers
   if (typeof headers === "object") {
     for (const [key, value] of Object.entries(headers)) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
       xhr.setRequestHeader(key, value);
     }
   } else {
@@ -78,7 +78,7 @@ export async function invokeXHR(
     }
     // If there's no response, use undefined as body instead.
     if (xhr.response) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      // oxlint-disable-next-line @typescript-eslint/no-unsafe-argument
       resolve(new Response(xhr.response, { status, headers: responseHeaders }));
     } else {
       resolve(new Response(undefined, { status, headers: responseHeaders }));

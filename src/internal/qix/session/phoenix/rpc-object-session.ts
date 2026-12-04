@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/class-methods-use-this */
+/* oxlint-disable @typescript-eslint/class-methods-use-this */
 import type { Doc, Global } from "../../qix-types";
 import { EventEmitter } from "./event-emitter";
 import type { PhoenixConnection } from "./phoenix-connection";

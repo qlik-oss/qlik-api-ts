@@ -479,6 +479,8 @@ export type KbChunkMeta = {
   imageArtifactId?: string;
   /** Caption or surrounding text describing the image, present when the chunk is an image chunk */
   imageContextText?: string;
+  /** Original media type of the image artifact (e.g. `image/png`), before any server-side re-encoding. Present only when image data is attached (TLV_2536_MULTIMODAL_IMAGE). `image.mimeType` describes the possibly re-encoded model-facing bytes. */
+  imageMediaType?: string;
   /** knowledgeBaseId of chunk */
   knowledgeBaseId: string;
   /** source of chunk */

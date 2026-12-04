@@ -528,7 +528,7 @@ describe("invokeFetch function", () => {
         pathTemplate: "/api/call",
       });
       expect(true).toBeFalsy(); // Should never end up here
-      // eslint-disable-next-line no-empty
+      // oxlint-disable-next-line no-empty
     } catch {}
     try {
       await invokeFetch<{ data: string; headers: Headers; status: number }>(apiNamespace, {
@@ -536,7 +536,7 @@ describe("invokeFetch function", () => {
         pathTemplate: "/api/call",
       });
       expect(true).toBeFalsy(); // Should never end up here
-      // eslint-disable-next-line no-empty
+      // oxlint-disable-next-line no-empty
     } catch {}
     await invokeFetch<{ data: string; headers: Headers; status: number }>(apiNamespace, {
       method: "get",
@@ -558,7 +558,7 @@ describe("invokeFetch function", () => {
     try {
       await invokePromise;
       expect(true).toBeFalsy(); // Promise should be rejected through abort
-      // eslint-disable-next-line no-empty
+      // oxlint-disable-next-line no-empty
     } catch {}
   });
 
@@ -572,7 +572,7 @@ describe("invokeFetch function", () => {
         },
       });
       expect(true).toBeFalsy(); // Promise should be rejected through timeout
-      // eslint-disable-next-line no-empty
+      // oxlint-disable-next-line no-empty
     } catch {}
   });
 

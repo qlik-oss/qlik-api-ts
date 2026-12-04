@@ -1,5 +1,17 @@
 # @qlik/api
 
+## 2.31.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
+### Patch Changes
+
+- Document how to use the package from CommonJS: Node.js 20.19 and 22.12 or later load it with require(), and TypeScript projects that compile to CommonJS can import it. The build is now checked for this.
+
+- Update dependencies
+
 ## 2.30.0
 
 ### Minor Changes

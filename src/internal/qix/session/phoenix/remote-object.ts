@@ -85,7 +85,7 @@ export class RemoteObjectImpl {
  * @param getValue The info to add.
  */
 function addToPromiseChain(promise: Promise<unknown>, name: string, getValue: () => unknown) {
-  // eslint-disable-next-line @typescript-eslint/no-floating-promises
+  // oxlint-disable-next-line @typescript-eslint/no-floating-promises
   Object.defineProperty(promise, name, {
     get() {
       return getValue();
@@ -95,7 +95,7 @@ function addToPromiseChain(promise: Promise<unknown>, name: string, getValue: ()
   });
 
   const then = promise.then.bind(promise);
-  // eslint-disable-next-line no-param-reassign
+  // oxlint-disable-next-line no-param-reassign
   promise.then = function patchedThen(...params) {
     const chain = then(...params);
     addToPromiseChain(chain, name, getValue);
