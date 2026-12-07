@@ -136,6 +136,7 @@ export type ExportError = {
    * - "REP-400055" Export options not allowed for this object.
    * - "REP-400057" The sense object has an empty GenericType.
    * - "REP-400102" Image rendering invalid strategy error on Sense client.
+   * - "REP-400110" Image rendering request rejected: the render parameters are not valid.
    * - "REP-400240" Engine Client Global generic closure error
    * - "REP-400260" Engine Client generic closure error.
    * - "REP-400280" Engine Client proxy generic closure error.
@@ -177,6 +178,7 @@ export type ExportError = {
    * - "REP-500061" Engine Memory limit reached.
    * - "REP-500062" Too many resolution attempts for a task.
    * - "REP-500063" Engine terminated
+   * - "REP-500066" qix-sessions rejected the engine session request. The qix-sessions errors (QSS codes) follow in the export errors.
    * - "REP-500100" Image rendering generic error on Sense client.
    * - "REP-500101" Image rendering could not set cookies error on Sense client.
    * - "REP-500103" Image rendering JS timeout error on Sense client.
