@@ -1,5 +1,6 @@
 import type { OpenAppSessionProps } from "@qlik/embed-runtime/qix";
 import type { Doc, WebSocketEvent } from "./qix-types";
+import { toEngineSessionState } from "./session/common/engine-session-state";
 import type { Client, SharedSession } from "./shared-sessions-manager";
 import type { WebSocketEventListener, WebSocketEventPayloads } from "./types/websocket-events";
 
@@ -56,6 +57,7 @@ export function createExternalSharedSession(
         eventType: "opened",
         ...appSessionProps,
         ...event,
+        sessionState: toEngineSessionState(app.session.sessionState),
       };
       triggerEventListeners(wsEvent);
     });

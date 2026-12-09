@@ -1,7 +1,18 @@
 import type { OpenAppSessionProps } from "../qix-types";
 
+/**
+ * Whether the engine created a new session or attached to an existing one when the websocket was opened.
+ * Same user, same app and same identity gives `SESSION_ATTACHED`.
+ */
+export type EngineSessionState = "SESSION_CREATED" | "SESSION_ATTACHED";
+
 export type WebSocketEventPayloads = {
-  opened: object;
+  opened: {
+    /**
+     * Reported by the engine when the websocket is opened. Undefined if the engine did not report it.
+     */
+    sessionState?: EngineSessionState;
+  };
   suspended: {
     code: number;
     reason: string;

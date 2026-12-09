@@ -7,9 +7,12 @@ import type { DocAction, OpenAppSessionProps, WebSocketEvent } from "../../qix-t
 import type { Client, CreateSharedSessionProps, SharedSession } from "../../shared-sessions-manager";
 import type { Doc } from "../../types/doc";
 import type { Global } from "../../types/global";
-import type { WebSocketEventPayloads, WebSocketEventType } from "../../types/websocket-events";
+import type { EngineSessionState, WebSocketEventPayloads, WebSocketEventType } from "../../types/websocket-events";
+import { toEngineSessionState } from "../common/engine-session-state";
 import { getHumanReadableSocketClosedErrorMessage } from "../common/websocket-errors";
 import { createProgressMonitor, type ProgressMonitor } from "../common/progress-monitor";
+
+const SESSION_STATE_WAIT_MS = 1000;
 
 export type Listener = (event: WebSocketEvent) => void;
 
@@ -101,6 +104,22 @@ function setupSessionListeners(
   eventListener: <T extends WebSocketEventType>(event: WebSocketEvent<T>) => void,
   isWin: boolean,
 ): void {
+  // The engine reports whether the session was created or attached in the `OnConnected` notification, which can
+  // arrive after enigma.js has emitted `opened`. Hold the `opened` event until it arrives, but never longer than
+  // `SESSION_STATE_WAIT_MS` since not every engine sends the notification.
+  let sessionState: EngineSessionState | undefined;
+  let emitPendingOpened: (() => void) | undefined;
+  let pendingOpenedTimer: ReturnType<typeof setTimeout> | undefined;
+
+  // A new connection gets a new state from the engine. Also drops an `opened` event that is still waiting,
+  // so it can never be emitted after `closed` or `suspended`.
+  const resetSessionState = () => {
+    sessionState = undefined;
+    clearTimeout(pendingOpenedTimer);
+    pendingOpenedTimer = undefined;
+    emitPendingOpened = undefined;
+  };
+
   // On windows the close event is swallowed by enigma.
   // To work around this we will send a synthetic suspend event when we receive a notification in the websocket.
   // This variable is to make sure we don't send two suspend events.
@@ -111,6 +130,7 @@ function setupSessionListeners(
     // we need to authenticate, and send a synthetic suspend event
     session.on("notification:OnSessionTimedOut", () => {
       syntheticSuspendEventOnWindowsAlreadySent = true;
+      resetSessionState();
       eventListener({
         eventType: "suspended",
         code: 4001,
@@ -126,14 +146,35 @@ function setupSessionListeners(
   // here, at least not in any way I can perceive.
   // TODO: Fix the typing in Enigma.JS to make this less verbose.
 
-  session.on("opened", (event: WebSocketEventPayloads["opened"]) => {
-    const wsEvent: WebSocketEvent<"opened"> = {
-      eventType: "opened",
-      ...props,
-      ...event,
-    };
-    eventListener(wsEvent);
+  session.on("notification:OnConnected", (params: { qSessionState?: unknown }) => {
+    sessionState = toEngineSessionState(params?.qSessionState);
+    emitPendingOpened?.();
   });
+
+  session.on("opened", (event: WebSocketEventPayloads["opened"]) => {
+    const emitOpened = () => {
+      clearTimeout(pendingOpenedTimer);
+      pendingOpenedTimer = undefined;
+      emitPendingOpened = undefined;
+      const wsEvent: WebSocketEvent<"opened"> = {
+        eventType: "opened",
+        ...props,
+        ...event,
+        sessionState,
+      };
+      eventListener(wsEvent);
+    };
+    if (sessionState !== undefined) {
+      emitOpened();
+      return;
+    }
+    pendingOpenedTimer = setTimeout(() => emitPendingOpened?.(), SESSION_STATE_WAIT_MS);
+    emitPendingOpened = emitOpened;
+  });
+
+  for (const eventName of ["closed", "suspended", "resuming"]) {
+    session.on(eventName, resetSessionState);
+  }
 
   session.on("closed", (event: WebSocketEventPayloads["closed"]) => {
     const wsEvent: WebSocketEvent<"closed"> = {

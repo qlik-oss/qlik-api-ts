@@ -1,5 +1,19 @@
 # @qlik/api
 
+## 2.33.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
+- Update from the latest API specs
+
+- The `opened` websocket event now includes `sessionState` (`SESSION_CREATED` or `SESSION_ATTACHED`), telling whether the engine created a new session or attached to an existing one.
+
+### Patch Changes
+
+- qix: with `autoResume: true`, the `rpc` of a session emits `message` events, as enigma.js does: for every response, and for every message without params, such as the engine's `suspend` message. It never emitted them, so code that waited for one, for example for `suspend` after a reload, waited forever.
+
 ## 2.32.0
 
 ### Minor Changes

@@ -7,6 +7,7 @@ import { logEvent } from "../common/logger";
 import { createPhoenixSessionState, type PhoenixSessionState } from "./phoenix-session-state";
 import type { Json, JsonObject, ObjectWithHandle } from "./protocol-types";
 import { createQixConnection, type QixConnection, type QixRequest } from "./qix-connection";
+import { toEngineSessionState } from "../common/engine-session-state";
 import { shouldRetryRequest } from "./retry-logic";
 import type { PhoenixRpcObject } from "./rpc-object";
 import type { RpcObjectFactory } from "./rpc-object-factory";
@@ -280,7 +281,7 @@ class PhoenixConnectionImpl {
         // Update the timestamp that is used in sense-client metrics
         this.#onResume();
       } else {
-        this.#onOpen();
+        this.#onOpen(newReincarnation.connection.getSessionState());
       }
       this.#currentReincarnation = newReincarnation;
       await this.#runPendingInitialAppActions(newReincarnation);
@@ -435,8 +436,12 @@ class PhoenixConnectionImpl {
   /*              Event handlers for various Qix Connection events              */
   /* -------------------------------------------------------------------------- */
 
-  #onOpen() {
-    this.#owner.onWebSocketEvent({ eventType: "opened", ...this.#openProps });
+  #onOpen(sessionState: string | undefined) {
+    this.#owner.onWebSocketEvent({
+      eventType: "opened",
+      ...this.#openProps,
+      sessionState: toEngineSessionState(sessionState),
+    });
     this.#rpcObjectSession.emit("opened");
   }
 
@@ -464,6 +469,11 @@ class PhoenixConnectionImpl {
     this.#rpcObjectSession.emit(`traffic:received`, message);
     object?.emit("traffic:*", "received", message);
     object?.emit("traffic:received", message);
+    // Backwards compatibility with enigma.js: a response, or a message without params such as the engine's `suspend`
+    // message, is a "message"; one with params is a "notification", see #onNotification
+    if (typeof message.id === "number" || !message.params) {
+      this.#rpcObjectSession.rpc.emit("message", message);
+    }
   }
 
   #onNotification(message: JsonObject & { method: string; params: Json }) {

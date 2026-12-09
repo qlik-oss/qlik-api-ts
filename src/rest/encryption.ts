@@ -18,6 +18,7 @@ import { clearApiCache, invokeFetch, type ApiCallOptions } from "#public/invoke-
  *   arn: "arn:aws:kms:eu-west-1:111222334455:key/mrk-1237c011a37erft67ei987c7612q456",
  *   current: false,
  *   description: "test description",
+ *   drOptOut: false,
  *   keyprovider: "AWS-KMS",
  *   multiRegion: true,
  *   name: "test name",
@@ -42,6 +43,8 @@ export type KeyProvider = {
   readonly demotedFromCurrentAt?: string;
   /** Description of key provider entry. */
   description?: string;
+  /** Set on registration only. When true, the key is validated against the primary (running) Qlik Cloud region only and no DR region replica key is required. Replica keys of a multi-region key are ignored. Default false. Immutable after registration; delete and register the key again to change it. If the primary region is unavailable there is no failover for an opted-out key. Registration with true is rejected with error Encryption-102 unless the opt-out is enabled for the tenant. */
+  drOptOut?: boolean;
   /** Key Provider type. */
   keyprovider: "AWS-KMS";
   /** Indicates whether the key has multi-region configurations and has replica key in qcs secondary region. */
@@ -166,7 +169,7 @@ export type GetEncryptionKeyprovidersHttpError = {
 };
 
 /**
- * The AWS-KMS key configuration must match the Qlik Cloud region configuration requirements. Most regions should have a key deployed to the same AWS region as the Qlik Cloud tenant, with a replica key in the relevant Qlik Cloud DR region. Consult the documentation for DR region mappings.
+ * The AWS-KMS key configuration must match the Qlik Cloud region configuration requirements. Most regions should have a key deployed to the same AWS region as the Qlik Cloud tenant, with a replica key in the relevant Qlik Cloud DR region. Consult the documentation for DR region mappings. Set drOptOut to true to register a key that is validated against the Qlik Cloud primary region only, without a DR region replica. The tenant then has no failover for this key if the primary region is unavailable.
  *
  * @param body an object with the body content
  * @throws CreateEncryptionKeyproviderHttpError
@@ -460,7 +463,7 @@ export type EncryptionAPI = {
    */
   getEncryptionKeyproviders: typeof getEncryptionKeyproviders;
   /**
-   * The AWS-KMS key configuration must match the Qlik Cloud region configuration requirements. Most regions should have a key deployed to the same AWS region as the Qlik Cloud tenant, with a replica key in the relevant Qlik Cloud DR region. Consult the documentation for DR region mappings.
+   * The AWS-KMS key configuration must match the Qlik Cloud region configuration requirements. Most regions should have a key deployed to the same AWS region as the Qlik Cloud tenant, with a replica key in the relevant Qlik Cloud DR region. Consult the documentation for DR region mappings. Set drOptOut to true to register a key that is validated against the Qlik Cloud primary region only, without a DR region replica. The tenant then has no failover for this key if the primary region is unavailable.
    *
    * @param body an object with the body content
    * @throws CreateEncryptionKeyproviderHttpError

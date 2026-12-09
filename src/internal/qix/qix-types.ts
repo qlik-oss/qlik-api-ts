@@ -11,7 +11,7 @@ export type * from "./types/list-types";
 export type * from "./types/progress";
 export type * from "./types/rpc-object";
 
-export type { CombinedWebSocketStateEvent, WebSocketEvent } from "./types/websocket-events";
+export type { CombinedWebSocketStateEvent, EngineSessionState, WebSocketEvent } from "./types/websocket-events";
 
 /* -------------------------------------------------------------------------- */
 /*                              qix module types                              */

@@ -37,6 +37,19 @@ The app sesssion settings have the following properties.
 
 **_note_** - when using `withoutData: true` and no `identity` it is likely that engine throws error "App is opened in a different mode" if the app has already been opened with data or if the app is opened in `Qlik Sense` after script has been run without data. So it is _strongly recommended_ to use the `identity` parameter when opening the app without data. E.g `qix.openAppSession({ appId: "app-id", identity: "no-data", withoutData: true, ... })`
 
+### Checking whether a session was created or attached
+
+The engine decides whether a connection starts a new session or attaches to an existing one: the same user opening the same app with the same `identity` gets the same engine session. The `opened` event delivered to `onWebSocketEvent` listeners carries what the engine reported in `sessionState`, either `SESSION_CREATED` or `SESSION_ATTACHED`. It is `undefined` if the engine did not report it.
+
+```js
+const appSession = qix.openAppSession({ appId: "app-id" });
+appSession.onWebSocketEvent((event) => {
+  if (event.eventType === "opened") {
+    console.log(event.sessionState); // "SESSION_CREATED" | "SESSION_ATTACHED"
+  }
+});
+```
+
 ## Usage example
 
 ```ts
