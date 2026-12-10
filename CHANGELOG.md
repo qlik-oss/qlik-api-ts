@@ -1,5 +1,13 @@
 # @qlik/api
 
+## 2.33.1
+
+### Patch Changes
+
+- `auth.getAccessToken` now rejects with an `AccessTokenNotSupportedError` that names the auth type when the auth module does not authenticate with a bearer token, as with `cookie`, instead of a `TypeError`
+
+- Add `getAccessToken` to the `auth` module object, so `auth.getAccessToken` no longer fails with `getAccessToken is not a function` in the browser, where `auth` is loaded as a runtime module
+
 ## 2.33.0
 
 ### Minor Changes

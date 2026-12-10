@@ -1,6 +1,11 @@
 import { getPlatform } from "#internal/platform/platform-functions";
 import { isBrowser } from "#internal/utils/utils";
-import { AuthorizationError, InvalidHostConfigError, type AuthError } from "./auth-errors";
+import {
+  AccessTokenNotSupportedError,
+  AuthorizationError,
+  InvalidHostConfigError,
+  type AuthError,
+} from "./auth-errors";
 import type {
   AuthModule,
   AuthType,
@@ -249,19 +254,21 @@ export async function getRestCallAuthParams(
 }
 
 /**
- * Returns a record of headers and a record of query params that needs to be added to outgoing rest calls
+ * Returns the bearer access token that the auth module of a host config adds to outgoing rest calls.
  * @param props.hostConfig the HostConfig containing authentication details
  * @param props.method the http method, which may affect what authentication are needed.
+ * @throws {AccessTokenNotSupportedError} if the auth module does not authenticate with a bearer token,
+ * as with cookie based auth types
  */
 export async function getAccessToken(
   props: Optional<GetRestCallAuthParamsProps, "hostConfig" | "method">,
 ): Promise<string> {
   const res = await getRestCallAuthParams({ method: "GET", ...props });
   const authorizationHeader = res.headers?.Authorization;
-  if (authorizationHeader.indexOf("Bearer ") === 0) {
+  if (typeof authorizationHeader === "string" && authorizationHeader.startsWith("Bearer ")) {
     return authorizationHeader.substring(7);
   }
-  throw new Error("Unknown format of authorization header returned by remote auth module");
+  throw new AccessTokenNotSupportedError(await determineAuthType(resolveHostConfig(props.hostConfig)));
 }
 
 /**

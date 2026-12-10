@@ -35,6 +35,16 @@ export class InvalidAuthTypeError extends Error {
   }
 }
 
+/** Error is thrown when an access token is requested for a host config whose auth module does not use one */
+export class AccessTokenNotSupportedError extends Error {
+  constructor(authType: AuthType) {
+    super(
+      `getAccessToken is not supported for authType "${authType}": its auth module does not authenticate with a bearer access token`,
+    );
+    this.name = "AccessTokenNotSupportedError";
+  }
+}
+
 export type AuthError = {
   title: string;
   detail: string;

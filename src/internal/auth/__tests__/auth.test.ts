@@ -1,6 +1,8 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as utils from "#internal/utils/utils";
+import { AccessTokenNotSupportedError } from "../auth-errors";
 import {
+  getAccessToken,
   isHostCrossOrigin,
   logout,
   registerAuthModule,
@@ -13,6 +15,12 @@ import {
   loadCachedOauthTokens,
   loadOrAcquireAccessTokenOauth,
 } from "../internal/default-auth-modules/oauth/storage-helpers";
+
+declare global {
+  interface QlikAuthModules {
+    "access-token-test": { config: object };
+  }
+}
 
 describe("auth-functions.ts", () => {
   describe("isHostCrossOrigin", () => {
@@ -219,5 +227,43 @@ describe("logout", () => {
 
     expect(await loadCachedOauthTokens(hostConfig)).toBeUndefined();
     expect(globalThis.location.href).toBe("https://app.example/page");
+  });
+});
+
+describe("getAccessToken", () => {
+  const hostConfig = { authType: "access-token-test", host: "tenant.example" } as const;
+
+  function registerModuleWithHeaders(headers: Record<string, string>) {
+    registerAuthModule("access-token-test", {
+      getRestCallAuthParams: async () => ({ headers, queryParams: {}, credentials: "omit" }),
+      getWebSocketAuthParams: async () => ({ queryParams: {} }),
+      handleAuthenticationError: async () => ({}),
+    });
+  }
+
+  it("returns the bearer token of the auth module", async () => {
+    registerModuleWithHeaders({ Authorization: "Bearer the-token" });
+
+    await expect(getAccessToken({ hostConfig })).resolves.toBe("the-token");
+  });
+
+  it.each([
+    ["no authorization header", {}],
+    ["an authorization header of another scheme", { Authorization: "Basic dXNlcjpwYXNz" }],
+  ])("rejects with AccessTokenNotSupportedError for %s", async (_, headers) => {
+    registerModuleWithHeaders(headers);
+
+    const result = getAccessToken({ hostConfig });
+
+    await expect(result).rejects.toBeInstanceOf(AccessTokenNotSupportedError);
+    await expect(result).rejects.toThrow(
+      'getAccessToken is not supported for authType "access-token-test": its auth module does not authenticate with a bearer access token',
+    );
+  });
+
+  it("names the inferred auth type for cookie auth", async () => {
+    await expect(getAccessToken({ hostConfig: { host: "tenant.example", webIntegrationId: "wi" } })).rejects.toThrow(
+      'getAccessToken is not supported for authType "cookie"',
+    );
   });
 });

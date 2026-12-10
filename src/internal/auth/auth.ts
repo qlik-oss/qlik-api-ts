@@ -122,6 +122,14 @@ export interface AuthAPI {
   getDefaultHostConfig: typeof getDefaultHostConfig;
 
   /**
+   * Returns the bearer access token that the auth module of a host config adds to outgoing rest calls.
+   * Throws an `AccessTokenNotSupportedError` if the auth module does not authenticate with a bearer
+   * token, as with cookie based auth types.
+   * @param props.hostConfig the HostConfig containing authentication details
+   */
+  getAccessToken: typeof getAccessToken;
+
+  /**
    * Returns a record of headers and a record of query params that needs to be added to outgoing rest calls
    * @param props.hostConfig the HostConfig containing authentication details
    * @param props.method the http method, which may affect what authentication are needed.
@@ -205,6 +213,7 @@ export interface AuthAPI {
  */
 const auth: AuthAPI = {
   determineAuthType,
+  getAccessToken,
   getDefaultHostConfig,
   getRestCallAuthParams,
   getWebResourceAuthParams,

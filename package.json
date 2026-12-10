@@ -1,6 +1,6 @@
 {
   "name": "@qlik/api",
-  "version": "2.33.0",
+  "version": "2.33.1",
   "description": "Exposes functions for interacting with Qlik apis",
   "license": "ISC",
   "repository": {
