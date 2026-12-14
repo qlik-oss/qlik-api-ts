@@ -1,6 +1,6 @@
 {
   "name": "@qlik/api",
-  "version": "2.33.1",
+  "version": "2.34.0",
   "description": "Exposes functions for interacting with Qlik apis",
   "license": "ISC",
   "repository": {
@@ -65,6 +65,7 @@
     "./data-governance/data-contracts": "./npm/data-governance/data-contracts.js",
     "./data-governance/data-products": "./npm/data-governance/data-products.js",
     "./data-governance/data-qualities": "./npm/data-governance/data-qualities.js",
+    "./data-governance/data-quality-rules": "./npm/data-governance/data-quality-rules.js",
     "./data-governance/semantic-types": "./npm/data-governance/semantic-types.js",
     "./data-governance/trust-scores": "./npm/data-governance/trust-scores.js",
     "./data-qualities": "./npm/data-qualities.js",
@@ -146,12 +147,12 @@
     "enigma.js": "^2.15.0",
     "extend": "^3.0.2",
     "lodash-es": "^4.18.1",
-    "ws": "^8.23.1"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
-    "@qlik/embed-runtime": "^1.6.12",
-    "@qlik/oxfmt-config": "0.2.8",
-    "@qlik/oxlint-config": "^0.8.9",
+    "@qlik/embed-runtime": "^1.6.13",
+    "@qlik/oxfmt-config": "0.2.9",
+    "@qlik/oxlint-config": "^0.8.10",
     "@qlik/runtime-module-loader": "^1.5.4",
     "@qlik/tsconfig": "^1.1.0",
     "@types/extend": "^3.0.4",
@@ -159,10 +160,10 @@
     "@types/ws": "^8.18.2",
     "happy-dom": "^21.0.4",
     "http-server": "^14.1.1",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "tsdown": "^0.23.8",
+    "tsdown": "^0.23.10",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vitest-fail-on-console": "^0.10.1",
@@ -171,5 +172,5 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.29.0"
 }
