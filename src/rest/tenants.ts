@@ -210,7 +210,7 @@ export type TenantSingleMetaErrorDetail = {
 /**
  * @deprecated
  *
- * Creates a tenant in the requested region, linked to the provided license key. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.
+ * Creates a tenant in the requested region, linked to the provided license key. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.
  *
  * @param body an object with the body content
  * @throws CreateTenantHttpError
@@ -358,7 +358,7 @@ export type PatchTenantdefaultHttpError = {
 };
 
 /**
- * Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.
+ * Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.
  *
  * @param tenantId The id of the tenant to deactivate
  * @param body an object with the body content
@@ -392,7 +392,7 @@ export type DeactivateTenantHttpError = {
 };
 
 /**
- * Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.
+ * Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.
  *
  * @param tenantId The id of the tenant to reactivate
  * @param body an object with the body content
@@ -440,7 +440,7 @@ export type TenantsAPI = {
   /**
    * @deprecated
    *
-   * Creates a tenant in the requested region, linked to the provided license key. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.
+   * Creates a tenant in the requested region, linked to the provided license key. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.
    *
    * @param body an object with the body content
    * @throws CreateTenantHttpError
@@ -468,7 +468,7 @@ export type TenantsAPI = {
    */
   patchTenant: typeof patchTenant;
   /**
-   * Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.
+   * Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.
    *
    * @param tenantId The id of the tenant to deactivate
    * @param body an object with the body content
@@ -476,7 +476,7 @@ export type TenantsAPI = {
    */
   deactivateTenant: typeof deactivateTenant;
   /**
-   * Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.
+   * Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.
    *
    * @param tenantId The id of the tenant to reactivate
    * @param body an object with the body content

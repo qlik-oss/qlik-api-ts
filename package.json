@@ -1,6 +1,6 @@
 {
   "name": "@qlik/api",
-  "version": "2.34.0",
+  "version": "2.35.0",
   "description": "Exposes functions for interacting with Qlik apis",
   "license": "ISC",
   "repository": {
@@ -68,6 +68,9 @@
     "./data-governance/data-quality-rules": "./npm/data-governance/data-quality-rules.js",
     "./data-governance/semantic-types": "./npm/data-governance/semantic-types.js",
     "./data-governance/trust-scores": "./npm/data-governance/trust-scores.js",
+    "./data-pipelines": "./npm/data-pipelines.js",
+    "./data-pipelines/async-actions": "./npm/data-pipelines/async-actions.js",
+    "./data-pipelines/projects": "./npm/data-pipelines/projects.js",
     "./data-qualities": "./npm/data-qualities.js",
     "./data-sets": "./npm/data-sets.js",
     "./data-sources": "./npm/data-sources.js",

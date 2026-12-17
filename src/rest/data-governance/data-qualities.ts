@@ -160,7 +160,16 @@ export type DataQualityByDatasetIdResponse = {
  * @example
  * {
  *   connectionId: "2b855c3d-426c-4aac-90cf-0edf9fc294d3",
- *   datasetId: "669144f5aa2d642638ef1dd0"
+ *   datasetId: "669144f5aa2d642638ef1dd0",
+ *   fieldTypeOverrides: [
+ *     {
+ *       name: "customer_id",
+ *       type: {
+ *         kind: "STANDARD",
+ *         name: "INTEGER"
+ *       }
+ *     }
+ *   ]
  * }
  */
 export type DataQualityComputationRequest = {
@@ -168,6 +177,8 @@ export type DataQualityComputationRequest = {
   connectionId?: ConnectionIdType;
   /** The ID of the dataset */
   datasetId?: DatasetIdType;
+  /** Types to force on fields. Field names must be unique. Each type is either a standard type or a semantic type, as in the fields structure assignment. */
+  fieldTypeOverrides?: FieldTypeOverride[];
 } & SamplingConfiguration;
 
 /**
@@ -310,6 +321,13 @@ export type FieldQuality = {
  * "STANDARD"
  */
 export type FieldTypeEnum = "STANDARD" | "SEMANTIC";
+
+export type FieldTypeOverride = {
+  /** The name of the field. */
+  name: string;
+  /** Information about the type of the field. */
+  type: FieldInformation;
+};
 
 /**
  * The precision of the type (e.g., for date/time fields).

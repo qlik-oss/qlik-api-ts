@@ -234,10 +234,10 @@ export type UsedByArray = UsedBy[];
  * @example
  * getChangeStores(
  *   {
- *     page: "1a2b3c",
+ *     spaceId: "personal",
  *     limit: 100,
- *     sort: "+storeName",
- *     spaceId: "personal"
+ *     page: "1a2b3c",
+ *     sort: "+storeName"
  *   }
  * )
  *
@@ -329,8 +329,8 @@ export type GetChangeStoreHttpError = {
  * getChangeStoreChanges(
  *   "507f1f77bcf86cd799439011",
  *   {
- *     page: "1a2b3c",
  *     limit: 100,
+ *     page: "1a2b3c",
  *     sort: "+createdAt"
  *   }
  * )
@@ -389,8 +389,8 @@ export type GetChangeStoreChangesHttpError = {
  * getChangeStoreChangesTabularViews(
  *   "507f1f77bcf86cd799439011",
  *   {
- *     page: "1a2b3c",
- *     limit: 100
+ *     limit: 100,
+ *     page: "1a2b3c"
  *   }
  * )
  *
@@ -445,8 +445,8 @@ export type GetChangeStoreChangesTabularViewsHttpError = {
  * getChangeStoreEditableColumns(
  *   "507f1f77bcf86cd799439011",
  *   {
- *     page: "1a2b3c",
  *     limit: 100,
+ *     page: "1a2b3c",
  *     sort: "+createdAt"
  *   }
  * )
@@ -516,10 +516,10 @@ export type ChangeStoresAPI = {
    * @example
    * getChangeStores(
    *   {
-   *     page: "1a2b3c",
+   *     spaceId: "personal",
    *     limit: 100,
-   *     sort: "+storeName",
-   *     spaceId: "personal"
+   *     page: "1a2b3c",
+   *     sort: "+storeName"
    *   }
    * )
    *
@@ -544,8 +544,8 @@ export type ChangeStoresAPI = {
    * getChangeStoreChanges(
    *   "507f1f77bcf86cd799439011",
    *   {
-   *     page: "1a2b3c",
    *     limit: 100,
+   *     page: "1a2b3c",
    *     sort: "+createdAt"
    *   }
    * )
@@ -561,8 +561,8 @@ export type ChangeStoresAPI = {
    * getChangeStoreChangesTabularViews(
    *   "507f1f77bcf86cd799439011",
    *   {
-   *     page: "1a2b3c",
-   *     limit: 100
+   *     limit: 100,
+   *     page: "1a2b3c"
    *   }
    * )
    *
@@ -577,8 +577,8 @@ export type ChangeStoresAPI = {
    * getChangeStoreEditableColumns(
    *   "507f1f77bcf86cd799439011",
    *   {
-   *     page: "1a2b3c",
    *     limit: 100,
+   *     page: "1a2b3c",
    *     sort: "+createdAt"
    *   }
    * )

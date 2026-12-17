@@ -475,6 +475,9 @@ export type Eventstate = {
  *   arguments: {
  *     "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
  *     "partial": false,
+ *     "variables": {
+ *       "vRegion": "EMEA"
+ *     },
  *     "weight": 5
  *   },
  *   refName: "app.reload"
@@ -489,7 +492,21 @@ export type Functionref =
        * - `weight` (integer, `1` to `10`, default `1`): How quickly the reload is picked up
        *   relative to other reloads already queued for your subscription. A weight of `10`
        *   starts sooner than a weight of `1`. It does not affect the reload once running.
-       *   Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected. */
+       *   Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected.
+       * - `variables` (object, optional): Script variables to set for each reload, as `name: value` pairs.
+       *   The reload sets them before the load script runs, so the script sees them (for example `$(vRegion)`).
+       *   They apply to that reload only and do not edit the load script. Rules:
+       *   - Every value must be a string. Send numbers and booleans as strings, for example `"5000"` or `"0"`.
+       *   - At most 20 variables. Each name and each value is at most 256 bytes (UTF-8).
+       *   - Each name must already exist in the app (variable editor or load script) and is case-sensitive.
+       *     Variables override existing ones and never create new ones: an unknown name fails the reload
+       *     with `EngineVariableError`, and the task is disabled after 5 consecutive failures.
+       *   - A `SET` or `LET` of the same variable in the load script replaces the value from that point on.
+       *   - The values are stored with the task and returned to anyone who can read it.
+       *     Do not put secrets or credentials in variables.
+       *
+       *   Create, update and patch reject `variables` that break these rules with `CHO-019`, except that an
+       *   update can keep the variables a task already has. */
       arguments?: unknown;
       /** Specifies whether the function is invoked synchronously or asynchronously. */
       invoke?: "SYNC" | "ASYNC";

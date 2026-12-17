@@ -234,6 +234,12 @@ export type ErrorResponse = {
 };
 
 export type ErrorResponseCode = {
+  code?: string;
+  detail?: string;
+  title?: string;
+};
+
+export type ErrorResponseCodeCopy = {
   /** Custom error codes
    * * AE-1 - Internal processing error
    * * AE-2 - Incorrect request
@@ -242,12 +248,6 @@ export type ErrorResponseCode = {
    * * AE-5 - Resource is not found
    * * AE-6 - API usage rate limit is exceeded
    * * AE-7 - Method is not allowed */
-  code?: string;
-  detail?: string;
-  title?: string;
-};
-
-export type ErrorResponseCodeCopy = {
   code?: string;
   detail?: string;
   title?: string;
@@ -589,7 +589,7 @@ export type GetKnowledgebasesHttpResponse = {
 };
 
 export type GetKnowledgebasesHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403;
 };
@@ -620,7 +620,7 @@ export type CreateKnowledgebaseHttpResponse = {
 };
 
 export type CreateKnowledgebaseHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403;
 };
@@ -650,7 +650,7 @@ export type DeleteKnowledgebaseHttpResponse = {
 };
 
 export type DeleteKnowledgebaseHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -677,7 +677,7 @@ export type GetKnowledgebaseHttpResponse = {
 };
 
 export type GetKnowledgebaseHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -711,7 +711,7 @@ export type PatchKnowledgebaseHttpResponse = {
 };
 
 export type PatchKnowledgebaseHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 429;
 };
@@ -745,7 +745,7 @@ export type SearchKnowledgebaseHttpResponse = {
 };
 
 export type SearchKnowledgebaseHttpError = {
-  data: ErrorResponse;
+  data: ErrorResponseCopy;
   headers: Headers;
   status: 400 | 403 | 404 | 405 | 500;
 };
@@ -779,7 +779,7 @@ export type CreateKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type CreateKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -811,7 +811,7 @@ export type DeleteKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type DeleteKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -847,7 +847,7 @@ export type UpdateKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type UpdateKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -879,7 +879,7 @@ export type CancelKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type CancelKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -915,7 +915,7 @@ export type DownloadKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type DownloadKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404 | 409;
 };
@@ -953,7 +953,7 @@ export type SyncKnowledgebaseDatasourceHttpResponse = {
 };
 
 export type SyncKnowledgebaseDatasourceHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -999,7 +999,7 @@ export type GetKnowledgebaseDatasourceHistoriesHttpResponse = {
 };
 
 export type GetKnowledgebaseDatasourceHistoriesHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1035,7 +1035,7 @@ export type GetKnowledgebaseDatasourceHistoryHttpResponse = {
 };
 
 export type GetKnowledgebaseDatasourceHistoryHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1067,7 +1067,7 @@ export type DeleteKnowledgebaseDatasourceScheduleHttpResponse = {
 };
 
 export type DeleteKnowledgebaseDatasourceScheduleHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1099,7 +1099,7 @@ export type GetKnowledgebaseDatasourceScheduleHttpResponse = {
 };
 
 export type GetKnowledgebaseDatasourceScheduleHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1135,7 +1135,7 @@ export type CreateKnowledgebaseDatasourceScheduleHttpResponse = {
 };
 
 export type CreateKnowledgebaseDatasourceScheduleHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1179,7 +1179,7 @@ export type GetKnowledgebaseHistoriesHttpResponse = {
 };
 
 export type GetKnowledgebaseHistoriesHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };

@@ -44,7 +44,8 @@ export type ConnectorNodesInfo = {
 export type DataSourceNew = {
   /** List of capabilities supported by the datasource */
   capabilities?: string[];
-  /** Override URL for data loading, will be always empty. */
+  /** @deprecated
+   * DEPRECATED. Always an empty string. Will be removed after the sunset date. */
   dataLoadUrlOverride?: string;
   /** Unique identifier of datasource */
   dataSourceId: string;

@@ -59,6 +59,9 @@ import type { DataQualitiesAPI as DataGovernanceDataQualitiesAPI } from "./rest/
 import type { DataQualityRulesAPI as DataGovernanceDataQualityRulesAPI } from "./rest/data-governance/data-quality-rules";
 import type { SemanticTypesAPI as DataGovernanceSemanticTypesAPI } from "./rest/data-governance/semantic-types";
 import type { TrustScoresAPI as DataGovernanceTrustScoresAPI } from "./rest/data-governance/trust-scores";
+import type { DataPipelinesAPI } from "./rest/data-pipelines";
+import type { AsyncActionsAPI as DataPipelinesAsyncActionsAPI } from "./rest/data-pipelines/async-actions";
+import type { ProjectsAPI as DataPipelinesProjectsAPI } from "./rest/data-pipelines/projects";
 import type { DataQualitiesAPI } from "./rest/data-qualities";
 import type { DataSetsAPI } from "./rest/data-sets";
 import type { DataSourcesAPI } from "./rest/data-sources";
@@ -894,6 +897,7 @@ const createDataGovernanceDataQualityRulesRuntimeAPI = apiDefToApiPublic<DataGov
     api: {
       "data-governance": {
         "data-quality-rules": {
+          mappings: ["getDataQualityRulesMappings:GQ:"],
           rules: {
             "": ["createDataQualityRule:PBJ:"],
             "{ruleId}": {
@@ -958,6 +962,62 @@ const createDataGovernanceRuntimeAPI = apiDefToApiPublic<
     semanticTypes: createDataGovernanceSemanticTypesRuntimeAPI,
     "trust-scores": createDataGovernanceTrustScoresRuntimeAPI,
     trustScores: createDataGovernanceTrustScoresRuntimeAPI,
+  },
+);
+const createDataPipelinesAsyncActionsRuntimeAPI = apiDefToApiPublic<DataPipelinesAsyncActionsAPI>(
+  "data-pipelines/async-actions",
+  { api: { "data-pipelines": { "async-actions": { "{asyncActionId}": ["getAsyncAction:GQ:"] } } } },
+);
+const createDataPipelinesProjectsRuntimeAPI = apiDefToApiPublic<DataPipelinesProjectsAPI>("data-pipelines/projects", {
+  api: {
+    "data-pipelines": {
+      projects: {
+        "": ["getProjects:GQ:", "createProject:PBJ:"],
+        actions: { "validate-definitions": ["validateDefinitionsProjects:PBM:"] },
+        "{projectId}": {
+          "": ["getProject:G:"],
+          actions: {
+            export: ["exportProject:PBJ:"],
+            import: ["importProject:PBM:"],
+            prepare: ["prepareProject:PBJ:"],
+            validate: ["validateProject:PBJ:"],
+          },
+          bindings: ["getProjectBindings:GQ:", "updateProjectBindings:UBJ:"],
+          tasks: {
+            "": ["getProjectTasks:GQ:"],
+            "{dataTaskId}": {
+              "": ["getProjectTask:G:"],
+              actions: {
+                prepare: ["prepareProjectTask:PBJ:"],
+                "recreate-datasets": ["recreateDatasetsProjectTask:PBJ:"],
+                "request-reload": ["requestReloadProjectTask:PBJ:"],
+                start: ["startProjectTask:PBJ:"],
+                stop: ["stopProjectTask:P:"],
+                validate: ["validateProjectTask:PBJ:"],
+              },
+              runs: {
+                "": ["getProjectTaskRuns:GQ:"],
+                "{runId}": {
+                  state: { "": ["getProjectTaskRunState:G:"], datasets: ["getProjectTaskRunStateDatasets:GQ:"] },
+                },
+              },
+              state: { "": ["getProjectTaskState:G:"], datasets: ["getProjectTaskStateDatasets:GQ:"] },
+            },
+          },
+        },
+      },
+    },
+  },
+});
+const createDataPipelinesRuntimeAPI = apiDefToApiPublic<
+  DataPipelinesAPI & { asyncActions: DataPipelinesAsyncActionsAPI; projects: DataPipelinesProjectsAPI }
+>(
+  "data-pipelines",
+  {},
+  {
+    "async-actions": createDataPipelinesAsyncActionsRuntimeAPI,
+    asyncActions: createDataPipelinesAsyncActionsRuntimeAPI,
+    projects: createDataPipelinesProjectsRuntimeAPI,
   },
 );
 const createDataQualitiesRuntimeAPI = apiDefToApiPublic<DataQualitiesAPI>("data-qualities", {
@@ -1836,6 +1896,7 @@ export const dataConnections = createDataConnectionsRuntimeAPI(undefined, _inter
 export const dataCredentials = createDataCredentialsRuntimeAPI(undefined, _interceptors);
 export const dataFiles = createDataFilesRuntimeAPI(undefined, _interceptors);
 export const dataGovernance = createDataGovernanceRuntimeAPI(undefined, _interceptors);
+export const dataPipelines = createDataPipelinesRuntimeAPI(undefined, _interceptors);
 export const dataQualities = createDataQualitiesRuntimeAPI(undefined, _interceptors);
 export const dataSets = createDataSetsRuntimeAPI(undefined, _interceptors);
 export const dataSources = createDataSourcesRuntimeAPI(undefined, _interceptors);
@@ -1965,6 +2026,8 @@ export interface QlikAPI {
     semanticTypes: DataGovernanceSemanticTypesAPI;
     trustScores: DataGovernanceTrustScoresAPI;
   };
+  /** Functions for the dataPipelines api */
+  dataPipelines: DataPipelinesAPI & { asyncActions: DataPipelinesAsyncActionsAPI; projects: DataPipelinesProjectsAPI };
   /** Functions for the dataQualities api */
   dataQualities: DataQualitiesAPI;
   /** Functions for the dataSets api */
@@ -2093,6 +2156,7 @@ export const createQlikApi = (props?: CreateQlikApiProps): QlikAPI => {
     dataCredentials: createDataCredentialsRuntimeAPI(props?.hostConfig, scopedInterceptors),
     dataFiles: createDataFilesRuntimeAPI(props?.hostConfig, scopedInterceptors),
     dataGovernance: createDataGovernanceRuntimeAPI(props?.hostConfig, scopedInterceptors),
+    dataPipelines: createDataPipelinesRuntimeAPI(props?.hostConfig, scopedInterceptors),
     dataQualities: createDataQualitiesRuntimeAPI(props?.hostConfig, scopedInterceptors),
     dataSets: createDataSetsRuntimeAPI(props?.hostConfig, scopedInterceptors),
     dataSources: createDataSourcesRuntimeAPI(props?.hostConfig, scopedInterceptors),
@@ -2170,6 +2234,7 @@ const api: QlikAPI & { createQlikApi: (props?: { hostConfig?: HostConfig }) => Q
   dataCredentials,
   dataFiles,
   dataGovernance,
+  dataPipelines,
   dataQualities,
   dataSets,
   dataSources,

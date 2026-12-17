@@ -36,7 +36,7 @@ export type Assignment = {
     self: Link;
     space?: Link;
   };
-  /** The roles assigned to a user or group. Must not be empty. */
+  /** The built-in or custom role names assigned to a user, group or bot, preserving stored casing. Must not be empty. */
   roles: RoleType[];
   /** The unique identifier for the space. */
   readonly spaceId: string;
@@ -135,10 +135,13 @@ export type Link = {
 };
 
 /**
- * Supported roles by space type:
+ * The name of a space role. Built-in roles by space type are listed below; tenants can
+ * also create custom space roles, so clients must accept any role name.
  * - Shared: codeveloper, consumer, dataconsumer, facilitator, producer
  * - Managed: consumer, contributor, dataconsumer, facilitator, publisher, basicconsumer
  * - Data: consumer, dataconsumer, datapreview, facilitator, operator, producer, publisher
+ * @example
+ * "consumer"
  */
 export type RoleType =
   | "consumer"
@@ -150,7 +153,8 @@ export type RoleType =
   | "producer"
   | "publisher"
   | "basicconsumer"
-  | "codeveloper";
+  | "codeveloper"
+  | string;
 
 export type Share = {
   /** The userId or groupId based on the type. */
@@ -205,11 +209,16 @@ export type SharePatch = {
 }[];
 
 /**
- * The roles for the space share. Supported roles by space type:
- * - Shared: consumer
- * - Managed: basicconsumer, consumer, contributor
+ * The name of a share role. Clients should tolerate unfamiliar role names in responses.
+ * For create and update requests, only the listed roles for the space and resource type
+ * are supported. Tenant-defined space roles are not valid share roles.
+ * - App shares in Shared spaces: consumer
+ * - App shares in Managed spaces: basicconsumer, consumer, contributor
+ * - Note shares in Shared and Managed spaces: basicconsumer, basicproducer, consumer, producer
+ * @example
+ * "consumer"
  */
-export type ShareRoleType = "consumer" | "contributor" | "basicconsumer";
+export type ShareRoleType = "basicconsumer" | "basicproducer" | "consumer" | "contributor" | "producer" | string;
 
 export type ShareType = "user" | "group" | "link";
 

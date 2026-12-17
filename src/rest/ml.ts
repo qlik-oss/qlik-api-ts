@@ -3039,7 +3039,8 @@ export async function getMlExperiments(
      * - `spaceId` ID string (or empty string for personal space) - ID of the space where the experiment is saved.
      * - `experimentVersionId` UUID string - ID of an experiment version in the experiment
      * - `modelId` UUID string - ID of a model associated with the experiment
-     * - `deploymentId` UUID string - ID of a deployment of a model associated with the experiment */
+     * - `deploymentId` UUID string - ID of a deployment of a model associated with the experiment
+     * - `readiness.schemaFingerprint` SHA-256 hex string - only experiments whose readiness has this schema fingerprint (experimental) */
     filter?: string;
     /** Number of results per page. Default is 32. */
     limit?: number;

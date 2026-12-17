@@ -153,6 +153,12 @@ export type ListMappingsByRuleIdResponse = {
   ruleId: string;
 };
 
+export type ListMappingsResponse = {
+  data: MappingsFields[];
+  links: Links;
+  targetEntity: TargetEntity;
+};
+
 export type MappingItem = {
   /** a placeholder to replace by either a literal value or target field */
   parameter?: string;
@@ -384,6 +390,67 @@ export type TypedField = {
 /* -------------------------------------------------------------------------- */
 
 /**
+ * Lists the Mappings applied to the target entity identified by `targetEntityId` and
+ * `targetEntityType`.
+ *
+ * Read access to the target entity is required: the dataset for `targetEntityType=dataset`,
+ * or the sprint for `targetEntityType=sprint`. Read access to each associated rule is not
+ * required to list its mappings on that entity.
+ *
+ * `filter` supports a single equality predicate on `field` using the Qlik filter grammar
+ * `field eq "<fieldName>"` (single or double quotes); only mappings that bind a rule parameter
+ * to that dataset field (a `FIELD`-type mapping item whose value equals `<fieldName>`) are
+ * returned. Any other `filter` expression is rejected with `400`.
+ *
+ * `fields` is a comma-delimited list of top-level properties to keep on each returned item
+ * (for example `fields=id,ruleId,mappings`). Unselected properties are omitted from the
+ * response; unknown field names are rejected with `400`. Nested paths are not supported.
+ *
+ * @param query an object with query parameters
+ * @throws GetDataQualityRulesMappingsHttpError
+ */
+export async function getDataQualityRulesMappings(
+  query: {
+    /** A comma delimited list of fields to include */
+    fields?: string;
+    /** The advanced filtering to use for the query */
+    filter?: string;
+    /** The number of items per page */
+    limit?: number;
+    /** The page number */
+    page?: number;
+    /** Optional resource field name to sort on. Can be prefixed with +/- to determine order, defaults to (+) ascending. */
+    sort?: "+ruleId" | "-ruleId";
+    /** Target entity id (dataset id, for instance) */
+    targetEntityId: string;
+    /** Target entity type. Valid values: `dataset`, `sprint`. */
+    targetEntityType: "dataset" | "sprint";
+  },
+  options?: ApiCallOptions,
+): Promise<GetDataQualityRulesMappingsHttpResponse> {
+  return invokeFetch("data-governance/data-quality-rules", {
+    method: "get",
+    pathTemplate: "/api/data-governance/data-quality-rules/mappings",
+    query,
+    options,
+  });
+}
+
+export type GetDataQualityRulesMappingsHttpResponse = {
+  data: ListMappingsResponse;
+  headers: Headers;
+  status: 200;
+  prev?: (options?: PageCallOptions) => Promise<GetDataQualityRulesMappingsHttpResponse>;
+  next?: (options?: PageCallOptions) => Promise<GetDataQualityRulesMappingsHttpResponse>;
+};
+
+export type GetDataQualityRulesMappingsHttpError = {
+  data: ErrorResponse;
+  headers: Headers;
+  status: 400 | 401 | 403 | 404 | 500 | 503;
+};
+
+/**
  * Creates a Data Quality Rule from a JsonLogic definition. `name` and `ruleLogic` are
  * required; `spaceId`, `description`, `category`, and `severity` are
  * optional and left unset (`null`) if omitted — there is no default `category` or `severity`.
@@ -612,6 +679,27 @@ export function clearCache() {
 
 export type DataQualityRulesAPI = {
   /**
+   * Lists the Mappings applied to the target entity identified by `targetEntityId` and
+   * `targetEntityType`.
+   *
+   * Read access to the target entity is required: the dataset for `targetEntityType=dataset`,
+   * or the sprint for `targetEntityType=sprint`. Read access to each associated rule is not
+   * required to list its mappings on that entity.
+   *
+   * `filter` supports a single equality predicate on `field` using the Qlik filter grammar
+   * `field eq "<fieldName>"` (single or double quotes); only mappings that bind a rule parameter
+   * to that dataset field (a `FIELD`-type mapping item whose value equals `<fieldName>`) are
+   * returned. Any other `filter` expression is rejected with `400`.
+   *
+   * `fields` is a comma-delimited list of top-level properties to keep on each returned item
+   * (for example `fields=id,ruleId,mappings`). Unselected properties are omitted from the
+   * response; unknown field names are rejected with `400`. Nested paths are not supported.
+   *
+   * @param query an object with query parameters
+   * @throws GetDataQualityRulesMappingsHttpError
+   */
+  getDataQualityRulesMappings: typeof getDataQualityRulesMappings;
+  /**
    * Creates a Data Quality Rule from a JsonLogic definition. `name` and `ruleLogic` are
    * required; `spaceId`, `description`, `category`, and `severity` are
    * optional and left unset (`null`) if omitted — there is no default `category` or `severity`.
@@ -705,6 +793,7 @@ export type DataQualityRulesAPI = {
  * Functions for the data-quality-rules api
  */
 const dataQualityRulesExport: DataQualityRulesAPI = {
+  getDataQualityRulesMappings,
   createDataQualityRule,
   deleteDataQualityRule,
   getDataQualityRule,

@@ -374,6 +374,12 @@ export type ErrorResponse = {
 };
 
 export type ErrorResponseCode = {
+  code?: string;
+  detail?: string;
+  title?: string;
+};
+
+export type ErrorResponseCodeCopy = {
   /** Custom error codes
    * * AE-1 - Internal processing error
    * * AE-2 - Incorrect request
@@ -382,12 +388,6 @@ export type ErrorResponseCode = {
    * * AE-5 - Resource is not found
    * * AE-6 - API usage rate limit is exceeded
    * * AE-7 - Method is not allowed */
-  code?: string;
-  detail?: string;
-  title?: string;
-};
-
-export type ErrorResponseCodeCopy = {
   code?: string;
   detail?: string;
   title?: string;
@@ -649,7 +649,7 @@ export type GetAssistantsHttpResponse = {
 };
 
 export type GetAssistantsHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403;
 };
@@ -680,7 +680,7 @@ export type CreateAssistantHttpResponse = {
 };
 
 export type CreateAssistantHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403;
 };
@@ -714,7 +714,7 @@ export type SearchAssistantHttpResponse = {
 };
 
 export type SearchAssistantHttpError = {
-  data: ErrorResponse;
+  data: ErrorResponseCopy;
   headers: Headers;
   status: 400 | 403 | 404 | 405 | 500;
 };
@@ -744,7 +744,7 @@ export type GetAssistantFeedbackHttpResponse = {
 };
 
 export type GetAssistantFeedbackHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -778,7 +778,7 @@ export type GetAssistantSourcesHttpResponse = {
 };
 
 export type GetAssistantSourcesHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -822,7 +822,7 @@ export type GetAssistantStartersHttpResponse = {
 };
 
 export type GetAssistantStartersHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -856,7 +856,7 @@ export type CreateAssistantStarterHttpResponse = {
 };
 
 export type CreateAssistantStarterHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -888,7 +888,7 @@ export type DeleteAssistantStarterHttpResponse = {
 };
 
 export type DeleteAssistantStarterHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -920,7 +920,7 @@ export type GetAssistantStarterHttpResponse = {
 };
 
 export type GetAssistantStarterHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -956,7 +956,7 @@ export type UpdateAssistantStarterHttpResponse = {
 };
 
 export type UpdateAssistantStarterHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -990,7 +990,7 @@ export type DeleteAssistantStarterFollowupHttpResponse = {
 };
 
 export type DeleteAssistantStarterFollowupHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1028,7 +1028,7 @@ export type UpdateAssistantStarterFollowupHttpResponse = {
 };
 
 export type UpdateAssistantStarterFollowupHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1074,7 +1074,7 @@ export type GetAssistantThreadsHttpResponse = {
 };
 
 export type GetAssistantThreadsHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1108,7 +1108,7 @@ export type CreateAssistantThreadHttpResponse = {
 };
 
 export type CreateAssistantThreadHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1144,7 +1144,7 @@ export type InvokeAssistantThreadHttpResponse = {
 };
 
 export type InvokeAssistantThreadHttpError = {
-  data: ErrorResponse;
+  data: ErrorResponseCopy;
   headers: Headers;
   status: 400 | 403 | 404 | 500;
 };
@@ -1180,7 +1180,7 @@ export type StreamAssistantThreadHttpResponse = {
 };
 
 export type StreamAssistantThreadHttpError = {
-  data: ErrorResponse;
+  data: ErrorResponseCopy;
   headers: Headers;
   status: 400 | 403 | 404 | 405 | 500;
 };
@@ -1226,7 +1226,7 @@ export type GetAssistantThreadInteractionsHttpResponse = {
 };
 
 export type GetAssistantThreadInteractionsHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1262,7 +1262,7 @@ export type CreateAssistantThreadInteractionHttpResponse = {
 };
 
 export type CreateAssistantThreadInteractionHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1296,7 +1296,7 @@ export type DeleteAssistantThreadInteractionHttpResponse = {
 };
 
 export type DeleteAssistantThreadInteractionHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1330,7 +1330,7 @@ export type GetAssistantThreadInteractionHttpResponse = {
 };
 
 export type GetAssistantThreadInteractionHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1368,7 +1368,7 @@ export type CreateAssistantThreadInteractionFeedbackHttpResponse = {
 };
 
 export type CreateAssistantThreadInteractionFeedbackHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1409,7 +1409,7 @@ export type PatchAssistantThreadInteractionFeedbackHttpResponse = {
 };
 
 export type PatchAssistantThreadInteractionFeedbackHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1447,7 +1447,7 @@ export type CreateAssistantThreadInteractionReviewHttpResponse = {
 };
 
 export type CreateAssistantThreadInteractionReviewHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1479,7 +1479,7 @@ export type DeleteAssistantThreadHttpResponse = {
 };
 
 export type DeleteAssistantThreadHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1511,7 +1511,7 @@ export type GetAssistantThreadHttpResponse = {
 };
 
 export type GetAssistantThreadHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1547,7 +1547,7 @@ export type PatchAssistantThreadHttpResponse = {
 };
 
 export type PatchAssistantThreadHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 429;
 };
@@ -1574,7 +1574,7 @@ export type DeleteAssistantHttpResponse = {
 };
 
 export type DeleteAssistantHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1601,7 +1601,7 @@ export type GetAssistantHttpResponse = {
 };
 
 export type GetAssistantHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 403 | 404;
 };
@@ -1635,7 +1635,7 @@ export type PatchAssistantHttpResponse = {
 };
 
 export type PatchAssistantHttpError = {
-  data: ErrorResponseCopy;
+  data: ErrorResponse;
   headers: Headers;
   status: 400 | 401 | 403 | 404 | 429;
 };
