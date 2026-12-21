@@ -55,7 +55,8 @@ export type WorkloadType =
   | "automation"
   | "insight-advisor"
   | "automl-load"
-  | "discovery";
+  | "discovery"
+  | "page";
 
 export type DocAction = (doc: Doc) => Promise<unknown>;
 export type CloseProps = {

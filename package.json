@@ -1,6 +1,6 @@
 {
   "name": "@qlik/api",
-  "version": "2.35.0",
+  "version": "2.36.0",
   "description": "Exposes functions for interacting with Qlik apis",
   "license": "ISC",
   "repository": {
@@ -150,7 +150,7 @@
     "enigma.js": "^2.15.0",
     "extend": "^3.0.2",
     "lodash-es": "^4.18.1",
-    "ws": "^8.23.2"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@qlik/embed-runtime": "^1.6.13",
@@ -163,10 +163,10 @@
     "@types/ws": "^8.18.2",
     "happy-dom": "^21.0.4",
     "http-server": "^14.1.1",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "tsdown": "^0.23.10",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsdown": "^0.23.11",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vitest-fail-on-console": "^0.10.1",
@@ -175,5 +175,5 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }

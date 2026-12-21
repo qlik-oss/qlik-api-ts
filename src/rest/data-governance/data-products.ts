@@ -217,6 +217,7 @@ export type DatasetsComputationResponse = {
 };
 
 export type Error = {
+  /** Error code. Generic errors use the status name (for example `CONFLICT`). `DP-1xx` codes identify specific errors: `DP-105` means the request tried to change a published copy of a data product (`mainId` set), which only the activation flow can change. */
   code?: string;
   detail?: string;
   /** Optional structured context. `cycle` is present for `CIRCULAR_REFERENCE` errors. `dimensions` and `measures` contain semantic-model element IDs: for DP-101 the elements referencing inaccessible glossary entries, for DP-103 the elements whose term-link snapshot could not be replayed, for DP-104 the elements whose submitted term-link snapshot was invalid. */
@@ -480,7 +481,7 @@ export type PatchDataProductHttpResponse = {
 export type PatchDataProductHttpError = {
   data: ErrorResponse;
   headers: Headers;
-  status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
+  status: 400 | 401 | 403 | 404 | 409 | 422 | 500 | 503;
 };
 
 /**
@@ -647,7 +648,7 @@ export type MoveDataProductHttpResponse = {
 export type MoveDataProductHttpError = {
   data: ErrorResponse;
   headers: Headers;
-  status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
+  status: 400 | 401 | 403 | 404 | 409 | 422 | 500 | 503;
 };
 
 /**

@@ -1,5 +1,17 @@
 # @qlik/api
 
+## 2.36.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
+- qix: add `"page"` to `WorkloadType`
+
+### Patch Changes
+
+- Update dependencies
+
 ## 2.35.0
 
 ### Minor Changes

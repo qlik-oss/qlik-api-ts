@@ -694,7 +694,7 @@ export type PatchSemanticTypeHttpError = {
 };
 
 /**
- * Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed.
+ * Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed. Only datasets the caller currently has permission to read are included. Access checks are applied before pagination, including pagination links.
  *
  * @param semanticTypeId The unique identifier of the semantic type.
  * @param query an object with query parameters
@@ -827,7 +827,7 @@ export type SemanticTypesAPI = {
    */
   patchSemanticType: typeof patchSemanticType;
   /**
-   * Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed.
+   * Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed. Only datasets the caller currently has permission to read are included. Access checks are applied before pagination, including pagination links.
    *
    * @param semanticTypeId The unique identifier of the semantic type.
    * @param query an object with query parameters
