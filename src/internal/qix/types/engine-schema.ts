@@ -3180,6 +3180,8 @@ export type HyperCubeDef = {
    * When true, suppresses any grand totals for measures, regardless of the AggrFunc setting.
    */
   qSuppressMeasureTotals?: boolean;
+
+  qLayoutExclude?: LayoutExclude;
 };
 
 export type InputFieldItem = {
@@ -6155,6 +6157,11 @@ export type NxMeta = {
    * This property is optional.
    */
   qName?: string;
+
+  /**
+   * The privileges of the user on the resource, such as `"read"`, `"update"` and `"delete"`.
+   */
+  privileges?: string[];
 };
 
 /**

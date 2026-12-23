@@ -1,5 +1,11 @@
 # @qlik/api
 
+## 2.37.1
+
+### Patch Changes
+
+- qix: `NxMeta` declares the `privileges` that the engine answers, and `HyperCubeDef` declares `qLayoutExclude`.
+
 ## 2.37.0
 
 ### Minor Changes
