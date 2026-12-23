@@ -1,5 +1,11 @@
 # @qlik/api
 
+## 2.37.0
+
+### Minor Changes
+
+- Update from the latest API specs
+
 ## 2.36.0
 
 ### Minor Changes

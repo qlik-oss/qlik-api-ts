@@ -187,7 +187,7 @@ export type RunDetailResponseObject = {
   /** Indicates if this automation run is a test run. */
   readonly isTestRun?: boolean;
   metrics?: {
-    /** List of blocks used during execution. Note: this list currently only contains endpointBlocks and snippetBlocks */
+    /** List of blocks used during execution. */
     blocks?: {
       /** API calls to external resources made by the current block. */
       apiCalls?: number;
@@ -202,7 +202,7 @@ export type RunDetailResponseObject = {
       /** Total amount of sent bytes sent by the current block. */
       txBytes: number;
       /** Type of the block. */
-      type: "snippetBlock" | "endpointBlock";
+      type: "snippetBlock" | "endpointBlock" | "baseBlock";
     }[];
     network?: {
       /** The number of received bytes. */
